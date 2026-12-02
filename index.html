@@ -1,458 +1,662 @@
 <!doctype html>
-<html lang="es" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dra. Nathaly Ángel: rehabilitación oral y estética en El Poblado, Medellín</title>
-<meta name="description" content="Consultorio de la Dra. Nathaly Ángel, especialista en Rehabilitación Oral (UdeA), en la Torre Médica Comedal. Implantes, estética dental y planificación digital.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_CO">
-<meta property="og:title" content="Dra. Nathaly Ángel: rehabilitación oral y estética en El Poblado">
-<meta property="og:description" content="Especialista en Rehabilitación Oral de la Universidad de Antioquia. Consultorio 1306, Torre Médica Comedal, Medellín.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<title>Dra. Nathaly Ángel · Rehabilitación Oral en El Poblado</title>
+<meta name="description" content="Rehabilitación oral, estética dental e implantes en El Poblado, Medellín. Planificación digital y aislamiento absoluto. Agenda tu valoración por WhatsApp.">
+<link rel="canonical" href="https://dranathalyangel.pages.dev/">
+<meta name="theme-color" content="#F4F2EE">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="theme-color" content="#f4f2ee">
-<!-- <link rel="canonical" href="https://[dominio del cliente]/"> : pendiente hasta tener dominio propio -->
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Dra. Nathaly Ángel · Rehabilitación Oral y Estética">
+<meta property="og:title" content="Dra. Nathaly Ángel · Rehabilitación oral y estética en El Poblado">
+<meta property="og:description" content="Sonrisas naturales y rehabilitación estética compleja. Consultorio 1306, Torre Médica Comedal, Medellín.">
+<meta property="og:url" content="https://dranathalyangel.pages.dev/">
+<meta property="og:image" content="https://dranathalyangel.pages.dev/img/og-nathaly-angel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Nathaly Ángel junto a la Dra. Nathaly Ángel en su consultorio, enmarcada en un arco con luz cálida">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dranathalyangel.pages.dev/img/og-nathaly-angel.jpg">
 
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<style>
-@font-face { font-family: "Outfit"; src: url(fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url(fonts/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-/* la paleta del consultorio (start.mjs brand: marfil, piedra, carbón); el acento es el tono cálido de la luz LED */
-:root {
-  --p-bg: #f4f2ee; --p-surface: #dfddd8; --p-ink: #1e1e1e; --p-muted: #615d57;
-  --p-accent: #8a6a45; --p-accent-ink: #f4f2ee; --p-action: #1e1e1e; --p-action-ink: #f4f2ee;
-  --p-inv-bg: #1e1e1e; --p-inv-surface: #2a2a2a; --p-inv-ink: #f4f2ee; --p-inv-muted: #a9a49c;
-  --p-inv-accent: #e9c58f; --p-inv-accent-ink: #1e1e1e; --p-inv-action: #f4f2ee; --p-inv-action-ink: #1e1e1e;
-  --font-display: "Outfit", system-ui, sans-serif;
-  --font-text: "Manrope", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-}
-</style>
-
-<!-- CSS de página: solo lo que va dentro de un visual (el logo real, la luz LED del marco, el comparador) -->
-<style>
-/* el logo del consultorio: monograma vectorizado del letrero + wordmark */
-.nav__logo .na-mono, .footer .na-mono { width: 34px; height: auto; fill: currentColor; flex: none; }
-.na-word { white-space: nowrap; display: inline-flex; flex-direction: column; line-height: 1; margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line); }
-.na-word b { font: 600 19px/1 var(--font-display); letter-spacing: -0.035em; }
-.na-word b i { font-style: normal; font-weight: 500; letter-spacing: -0.045em; }
-.na-word small { font: 500 7.5px/1 var(--font-display); letter-spacing: .28em; margin-top: 5px; opacity: .8; }
-
-/* la luz LED del consultorio: una línea cálida en el borde superior del marco del hero, como la lámpara de recepción */
-.hero__media { isolation: isolate; }
-.hero__media::before { content: ""; position: absolute; z-index: 2; left: 12%; right: 12%; top: 0; height: 2px; border-radius: 2px;
-  background: #fff5e4; box-shadow: 0 0 10px 2px rgba(255,220,170,.85), 0 0 40px 10px rgba(255,214,160,.35); pointer-events: none; }
-.ly-float .ly-live { color: var(--ink); }
-
-/* el detalle del modelo dental en tratamientos */
-#tratamientos .pl-photo { --pl-r: .78; }
-#tratamientos .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
-
-/* comparador antes / después: el divisor es la línea de luz LED */
-.cmp { position: relative; aspect-ratio: 1 / .96; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize; }
-.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.cmp .cmp__after { clip-path: inset(0 0 0 var(--pos, 50%)); }
-.cmp__line { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: #fff5e4;
-  box-shadow: 0 0 10px 2px rgba(255,220,170,.9), 0 0 34px 6px rgba(255,214,160,.4); pointer-events: none; }
-.cmp__knob { position: absolute; top: 50%; left: var(--pos, 50%); width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 999px;
-  background: rgba(244,242,238,.9); border: 1px solid rgba(255,245,228,.9); display: grid; place-items: center; pointer-events: none; color: var(--p-ink); }
-.cmp__knob svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.cmp__tag { position: absolute; top: 16px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; pointer-events: none; background: rgba(30,30,30,.72); color: #f4f2ee; }
-.cmp__tag--a { left: 16px; } .cmp__tag--d { right: 16px; background: rgba(244,242,238,.92); color: #1e1e1e; }
-.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
-.cmp:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 3px; }
-.cmp.is-swapping img { opacity: 0; transition: opacity .2s var(--ease); }
-.cmp img { transition: opacity .3s var(--ease); }
-.cases { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.cases button { width: 100%; min-height: 64px; display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) 0; background: none; border: 0; border-bottom: 1px solid var(--line);
-  font: inherit; color: var(--muted); text-align: left; cursor: pointer; transition: color var(--m-in) var(--ease); }
-.cases button:hover, .cases button[aria-pressed="true"] { color: var(--ink); }
-.cases button img { width: 64px; height: 44px; object-fit: cover; border-radius: var(--r-sm); flex: none; opacity: .6; transition: opacity var(--m-in) var(--ease); }
-.cases button[aria-pressed="true"] img { opacity: 1; box-shadow: 0 0 0 2px #fff5e4, 0 0 12px rgba(255,214,160,.7); }
-.cases b { display: block; font-weight: 500; color: inherit; }
-.cases small { display: block; font-size: var(--t-small); color: var(--muted); }
-.cases .pend { font-size: 13px; color: var(--muted); }
-#casos .cmp-foot { display: flex; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
-
-/* primera cita: los pasos en filas */
-.steps-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.steps-list li { display: grid; grid-template-columns: 32px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
-.steps-list li:first-child { padding-top: 0; }
-.steps-list h3 { font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: 0; margin: 4px 0 4px; }
-.steps-list p { margin: 0; }
-.visit .btn-row { margin-top: var(--s-2); }
-.footer__addr { font: var(--display-weight) var(--t-lead)/1.4 var(--font-display); font-style: normal; }
-.footer__ways { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
-.footer .hours { gap: var(--s-1) var(--s-5); }
-.footer .hours dd { white-space: nowrap; }
-/* la frase grande ocupa su pantalla: más grande y a lo ancho de la página */
-#enfoque .mo-wh__text { font-size: clamp(30px, 3.7vw, 56px); line-height: 1.12; max-width: 22ch; }
-#enfoque .wrap { display: grid; gap: var(--s-6); }
-
-.nav .na-word small { display: none; }
-.nav .na-word b { font-size: 21px; }
-@media (max-width: 639px) {
-  .cmp { aspect-ratio: 4 / 3.4; }
-  .cmp__knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
-  #casos .cmp-foot { flex-direction: column; gap: 2px; }
-  #doctora .rows > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  #doctora .rows__name { color: var(--muted); font-size: var(--t-small); }
-  #doctora .rows__value { grid-column: 1; grid-row: 2; text-align: left; max-width: none; white-space: normal; }
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="preload" as="image" type="image/avif" href="img/v5-doctora-arco-560.avif" imagesrcset="img/v5-doctora-arco-560.avif 560w, img/v5-doctora-arco-800.avif 696w" imagesizes="(max-width: 860px) 70vw, 340px">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Dentist",
-  "name": "Dra. Nathaly Ángel · Rehabilitación Oral y Estética",
-  "description": "Sonrisas naturales y rehabilitación estética compleja.",
-  "image": "img/recepcion.jpg",
-  "address": { "@type": "PostalAddress", "streetAddress": "Torre Médica Comedal, Cl. 20 #43F-113, Consultorio 1306", "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO" },
-  "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Thursday", "Friday"], "opens": "08:30", "closes": "17:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:30", "closes": "18:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "08:30", "closes": "16:30" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "13:00" }
-  ],
-  "sameAs": ["https://www.instagram.com/odnathalyangel/"]
+  "@graph": [
+    {
+      "@type": "Dentist",
+      "@id": "https://dranathalyangel.pages.dev/#consultorio",
+      "name": "Dra. Nathaly Ángel · Rehabilitación Oral y Estética",
+      "slogan": "Sonrisas naturales y rehabilitación estética compleja.",
+      "url": "https://dranathalyangel.pages.dev/",
+      "image": "https://dranathalyangel.pages.dev/img/og-nathaly-angel.jpg",
+      "logo": "https://dranathalyangel.pages.dev/favicon.svg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cl. 20 #43F-113, Torre Médica Comedal, Consultorio 1306 (piso 13)",
+        "addressLocality": "Medellín",
+        "addressRegion": "Antioquia",
+        "addressCountry": "CO"
+      },
+      "areaServed": [{ "@type": "City", "name": "Medellín" }, { "@type": "Place", "name": "El Poblado" }],
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Torre+M%C3%A9dica+Comedal+Cl.+20+%2343F-113+Medell%C3%ADn",
+      "sameAs": ["https://www.instagram.com/odnathalyangel/"],
+      "medicalSpecialty": ["Prosthodontic", "Dentistry"],
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "08:30", "closes": "17:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:30", "closes": "18:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "08:30", "closes": "16:30" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "08:30", "closes": "17:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "17:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "13:00" }
+      ],
+      "employee": { "@id": "https://dranathalyangel.pages.dev/#doctora" }
+    },
+    {
+      "@type": ["Physician", "Person"],
+      "@id": "https://dranathalyangel.pages.dev/#doctora",
+      "name": "Nathaly Ángel",
+      "honorificPrefix": "Dra.",
+      "jobTitle": "Odontóloga especialista en Rehabilitación Oral",
+      "medicalSpecialty": "Prosthodontic",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad de Antioquia" },
+      "worksFor": { "@id": "https://dranathalyangel.pages.dev/#consultorio" },
+      "image": "https://dranathalyangel.pages.dev/img/v5-doctora-904.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Qué es la rehabilitación oral?", "acceptedAnswer": { "@type": "Answer", "text": "Es la especialidad que recupera la función y la estética de la boca cuando hay dientes perdidos, desgastados o dañados. Puede combinar coronas, carillas, implantes y prótesis en un solo plan." } },
+        { "@type": "Question", "name": "¿Duele?", "acceptedAnswer": { "@type": "Answer", "text": "Trabajamos con anestesia local cuando el procedimiento lo requiere y te explicamos cada paso antes de empezar. La mayoría de pacientes describe solo una sensibilidad leve los días siguientes." } },
+        { "@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de cada caso. En la valoración revisamos tu boca, definimos el plan y te entregamos el presupuesto." } },
+        { "@type": "Question", "name": "¿Qué es el aislamiento absoluto?", "acceptedAnswer": { "@type": "Answer", "text": "Es una lámina delgada de goma (dique) que aísla los dientes que tratamos. Mantiene la zona seca y protegida, y ayuda a que las restauraciones se adhieran mejor y duren más." } },
+        { "@type": "Question", "name": "¿Para qué sirve la planificación digital?", "acceptedAnswer": { "@type": "Answer", "text": "Con fotos y escaneos diseñamos el tratamiento antes de empezar. Así ves el resultado esperado y cada paso es más preciso." } },
+        { "@type": "Question", "name": "¿Cuál es el horario?", "acceptedAnswer": { "@type": "Answer", "text": "Lunes, jueves y viernes de 8:30 a. m. a 5:00 p. m.; martes de 8:30 a. m. a 6:00 p. m.; miércoles de 8:30 a. m. a 4:30 p. m.; sábados de 8:30 a. m. a 1:00 p. m. Domingos cerrado." } },
+        { "@type": "Question", "name": "¿Dónde queda el consultorio?", "acceptedAnswer": { "@type": "Answer", "text": "En la Torre Médica Comedal, Calle 20 #43F-113, consultorio 1306 (piso 13), El Poblado, Medellín." } }
+      ]
+    }
+  ]
 }
 </script>
 </head>
 <body>
-<!-- type: service
-     deal: hero split (film repartido primero: sin película ni foto oscura, se repartió de nuevo), nav mega, close type
-     (close-photo repartido primero: no queda una foto del cliente sin usar), footer dark, rhythm space, buttons tonal,
-     mark: el logo real del consultorio
-     moments: photo-chapters en #consultorio (la visita al piso 13 en tres fotos a ancho de página);
-              word-highlight en #enfoque (la forma de trabajar de la doctora, palabra por palabra) -->
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="mono" viewBox="40 30 730 435">
     <path d="M50,40 L190,40 L437,333 L438,268 C439,252 440,240 441,232 C446,296 470,326 520,336 Q530,343 520,350 L437,352 L437,450 Q436,458 426,456 L410,452 Z"/>
     <path d="M375,40 L512,40 L760,342 L760,452 Q760,462 748,462 L742,462 Z"/>
     <path d="M140,322 C146,398 180,430 226,438 Q236,446 226,452 L52,452 Q42,446 52,438 C98,430 134,398 140,322 Z"/>
   </symbol>
+  <symbol id="flecha" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="izq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 </svg>
 
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Saltar al contenido</a>
-    <a class="nav__logo" href="#top" aria-label="Nathaly Ángel, rehabilitación oral y estética, inicio">
-      <svg class="na-mono" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg>
-      <span class="na-word" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></span>
+<!-- INTRO · piso 13 (una vez por sesión; el hero ya está pintado debajo) -->
+<div class="intro" id="intro" aria-hidden="true" hidden>
+  <div class="intro__sello">
+    <svg class="mono relieve" viewBox="40 30 730 435"><use href="#mono"/></svg>
+    <div class="marca"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></div>
+    <p class="intro__piso">Piso <b id="pisoN">01</b></p>
+    <div class="intro__raya"></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav__barra">
+    <a class="nav__logo" href="#inicio" aria-label="Nathaly Ángel, rehabilitación oral y estética. Ir al inicio">
+      <svg class="mono" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="marca" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></span>
     </a>
-    <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="#doctora">Doctora</a></div>
-      <div class="nav__item"><a class="nav__link" href="#casos">Casos</a></div>
-      <div class="nav__item">
-        <a class="nav__link" href="#tratamientos">Tratamientos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Función</p>
-              <a href="#t-rehabilitacion">Rehabilitación oral<span>Dientes desgastados o perdidos</span></a>
-              <a href="#t-implantes">Implantes<span>Dientes fijos donde faltan</span></a>
-              <a href="#t-protesis">Prótesis y coronas<span>Dientes muy dañados</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Estética y precisión</p>
-              <a href="#t-estetica">Estética dental<span>Forma, color y proporción</span></a>
-              <a href="#t-digital">Planificación digital<span>El resultado antes de empezar</span></a>
-              <a href="#t-aislamiento">Aislamiento absoluto<span>Restauraciones que duran</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#casos">
-              <div class="panel"><img class="frame__img" src="img/caso1-despues-640.jpg" alt="Sonrisa de una paciente después de la reanatomización con resinas" loading="lazy"></div>
-              <span class="t-card">Casos reales</span>
-              <span class="t-small muted">Compara el antes y el después</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#consultorio">Consultorio</a></div>
-      <div class="nav__item"><a class="nav__link" href="#primera-cita">Primera cita</a></div>
+    <nav aria-label="Principal">
+      <ul class="nav__menu">
+        <li><a href="#dra-nathaly">Dra. Nathaly</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://wa.link/3v43na" target="_blank" rel="noopener">Agendar valoración</a>
+    <div class="nav__acc">
+      <a class="btn btn--sm" href="https://wa.link/3v43na" data-wa="nav">Agendar valoración</a>
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Abrir menú"><span></span><span></span></button>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main id="top">
-  <!-- HERO split: el texto en span-5, la recepción real en span-6 start-7 con la luz LED de la lámpara en su borde -->
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker" data-abierto><span class="dot" aria-hidden="true"></span>Lunes a sábado desde las 8:30 a. m.</p>
-        <h1 id="hero-h">Rehabilitación oral y estética en El Poblado</h1>
-        <p class="hero__lead">Soy la Dra. Nathaly Ángel, especialista en Rehabilitación Oral (UdeA). Diseño tu tratamiento en digital y ves el resultado antes de empezar.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://wa.link/3v43na" target="_blank" rel="noopener">Agendar valoración<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#casos">Ver casos reales</a>
-        </div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="img/recepcion.jpg" srcset="img/recepcion-520.jpg 520w, img/recepcion.jpg 834w" sizes="(max-width: 639px) 92vw, 628px" width="834" height="1400"
-             alt="Recepción del consultorio: muro de microcemento con el logo Nathaly Ángel y la lámpara curva de luz cálida" style="--ly-pos: 50% 34%" fetchpriority="high" data-source="client" data-subject="la recepción del consultorio">
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">Consultorio 1306</span><span>Piso 13</span></div>
-          <div class="ly-float__title">Torre Médica Comedal, El Poblado</div>
-        </div>
-      </div>
-    </div></div>
-  </section>
+<div class="panel-menu" id="panelMenu" aria-label="Menú" hidden>
+  <ul>
+    <li><a href="#dra-nathaly" style="--i:0"><small>01</small>Dra. Nathaly</a></li>
+    <li><a href="#servicios" style="--i:1"><small>02</small>Servicios</a></li>
+    <li><a href="#resultados" style="--i:2"><small>03</small>Resultados</a></li>
+    <li><a href="#testimonios" style="--i:3"><small>04</small>Testimonios</a></li>
+    <li><a href="#ubicacion" style="--i:4"><small>05</small>Ubicación</a></li>
+    <li><a href="#contacto" style="--i:5"><small>06</small>Contacto</a></li>
+  </ul>
+  <a class="btn" href="https://wa.link/3v43na" data-wa="menu">Agendar valoración <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+</div>
 
-  <!-- LA DOCTORA: texto a la izquierda, retrato a la derecha (el mismo par de columnas del hero) -->
-  <section class="section" id="doctora" aria-labelledby="doctora-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="doctora-h">Dra. Nathaly Ángel, especialista en rehabilitación oral</h2>
-          <p>Mi trabajo empieza por entender cómo muerdes, cómo hablas y qué te molesta hoy. Con eso diseño un tratamiento que se vea natural y que funcione por años.</p>
-        </div>
-        <ul class="rows">
-          <li><span class="rows__name">Formación</span><span class="rows__value">Rehabilitación Oral, Universidad de Antioquia</span></li>
-          <li><span class="rows__name">Atiende</span><span class="rows__value">Desde un diente hasta la boca completa</span></li>
-          <li><span class="rows__name">Técnicas</span><span class="rows__value">Planificación digital y aislamiento absoluto</span></li>
-        </ul>
-      </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .84; --pos: 50% 20%"><img src="img/doctora.jpg" srcset="img/doctora-520.jpg 520w, img/doctora.jpg 904w" sizes="(max-width: 1023px) 92vw, 628px" width="904" height="928" loading="lazy" alt="Dra. Nathaly Ángel sonriendo en su consultorio, con uniforme negro y un modelo dental en las manos" data-source="client" data-subject="la doctora"></figure>
-    </div>
-  </section>
+<main id="contenido">
 
-  <!-- word-highlight: la forma de trabajar, en una frase que se enciende palabra por palabra -->
-  <section class="section statement" id="enfoque" data-moment="word-highlight" aria-label="Cómo trabajo">
-    <div class="wrap">
-      <p class="t-label">Cómo trabajo</p>
-      <p class="mo-wh__text">Una sonrisa bonita también tiene que funcionar bien. Por eso empiezo por tu mordida, diseño el cambio en digital y trabajo cada diente con aislamiento absoluto, para que el resultado se vea <strong>natural</strong> y dure.</p>
-    </div>
-  </section>
-
-  <!-- CASOS: la lista de casos a la izquierda, el comparador con divisor de luz LED a la derecha -->
-  <section class="section" id="casos" aria-labelledby="casos-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="casos-h">Casos reales del consultorio</h2>
-          <p>Pacientes de la doctora, fotografiados antes y después del tratamiento. Arrastra la línea de luz para comparar.</p>
-        </div>
-        <ul class="cases" aria-label="Casos clínicos">
-          <li><button type="button" aria-pressed="true" aria-controls="cmp" data-a="img/caso1-antes" data-d="img/caso1-despues" data-t="Reanatomización con resinas" data-w="1000" data-h="782">
-            <img src="img/caso1-despues-mini.jpg" width="240" height="188" alt="" loading="lazy"><span><small>Caso 1</small><b>Reanatomización con resinas</b></span></button></li>
-          <li><button type="button" aria-pressed="false" aria-controls="cmp" data-a="img/caso2-antes" data-d="img/caso2-despues" data-t="Armonía del sector anterior" data-w="1180" data-h="580">
-            <img src="img/caso2-despues-mini.jpg" width="240" height="118" alt="" loading="lazy"><span><small>Caso 2 · nombre por confirmar</small><b>Armonía del sector anterior</b></span></button></li>
-          <li><button type="button" aria-pressed="false" aria-controls="cmp" data-a="img/caso3-antes" data-d="img/caso3-despues" data-t="Sonrisa natural" data-w="940" data-h="510">
-            <img src="img/caso3-despues-mini.jpg" width="240" height="130" alt="" loading="lazy"><span><small>Caso 3 · nombre por confirmar</small><b>Sonrisa natural</b></span></button></li>
-        </ul>
-        <p><a class="link" href="https://www.instagram.com/odnathalyangel/" target="_blank" rel="noopener">Ver más casos en Instagram</a></p>
+<!-- 1 · HERO -->
+<section class="hero" id="inicio" aria-labelledby="hero-h">
+  <svg class="luz" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <!-- la lámpara curva de la recepción: llega, hace su bucle y sigue -->
+    <path class="dibuja" id="luzHero" d="M-30 150 C 170 142, 330 132, 452 196 C 560 252, 598 374, 676 396 C 760 420, 812 344, 772 292 C 734 244, 650 272, 664 338 C 680 412, 820 434, 930 352 C 1030 278, 1090 142, 1210 114 C 1300 94, 1390 122, 1470 158"/>
+  </svg>
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow" data-in style="--d:0ms">Odontología · El Poblado, Medellín</p>
+      <h1 id="hero-h"><span class="l"><span>Sonrisas <em>naturales.</em></span></span><span class="l"><span>Rehabilitación</span></span><span class="l"><span>estética compleja.</span></span></h1>
+      <p class="lead" data-in style="--d:380ms">Te escucho, planificamos tu tratamiento en digital y lo hacemos con precisión: función, estética e implantes en un mismo plan, hecho a tu medida.</p>
+      <div class="hero__acc" data-in style="--d:460ms">
+        <a class="btn" href="https://wa.link/3v43na" data-wa="hero">Agendar valoración <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        <a class="btn btn--sec" href="#resultados">Ver resultados</a>
       </div>
-      <div class="span-6 start-7">
-        <div class="cmp" id="cmp" style="--pos: 50%">
-          <img class="cmp__before" src="img/caso1-antes.jpg" srcset="img/caso1-antes-640.jpg 640w, img/caso1-antes.jpg 1000w" sizes="(max-width: 1023px) 92vw, 628px" width="1000" height="782" loading="lazy" alt="Caso 1, antes: dientes desgastados y cortos" data-source="client" data-subject="caso clínico antes">
-          <img class="cmp__after" src="img/caso1-despues.jpg" srcset="img/caso1-despues-640.jpg 640w, img/caso1-despues.jpg 1000w" sizes="(max-width: 1023px) 92vw, 628px" width="1000" height="782" loading="lazy" alt="Caso 1, después: dientes con su forma y largo recuperados con resinas" data-source="client" data-subject="caso clínico después">
-          <span class="cmp__line" aria-hidden="true"></span>
-          <span class="cmp__knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
-          <span class="cmp__tag cmp__tag--a" aria-hidden="true">Antes</span><span class="cmp__tag cmp__tag--d" aria-hidden="true">Después</span>
-          <input type="range" min="0" max="100" value="50" step="1" id="cmpRange" aria-label="Comparar antes y después del caso 1">
-        </div>
-        <div class="cmp-foot"><span id="cmpTitle">Caso 1 · Reanatomización con resinas</span><label for="cmpRange">Desliza la línea para comparar</label></div>
+      <div class="cred" data-in style="--d:560ms">
+        <picture><source type="image/avif" srcset="img/v5-doctora-mini.avif"><img src="img/v5-doctora-mini.jpg" width="160" height="160" alt="Retrato de la Dra. Nathaly Ángel"></picture>
+        <p><b>Dra. Nathaly Ángel</b>Rehabilitación Oral, Universidad de Antioquia</p>
       </div>
     </div>
-  </section>
 
-  <!-- TRATAMIENTOS: la lista en filas, el detalle del modelo dental a la derecha -->
-  <section class="section" id="tratamientos" aria-labelledby="tratamientos-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="tratamientos-h">Tratamientos de rehabilitación y estética</h2>
-          <p>En la valoración revisamos tu caso y te propongo solo lo que necesitas.</p>
+    <div class="arcos" data-in style="--d:200ms">
+      <div class="arco arco--atras" data-paralaje="-8">
+        <picture><source type="image/avif" srcset="img/v5-recepcion-480.avif"><img src="img/v5-recepcion-480.jpg" width="480" height="806" alt="Recepción del consultorio con la lámpara curva de luz cálida" fetchpriority="low"></picture>
+      </div>
+      <div class="arco arco--frente">
+        <picture>
+          <source type="image/avif" srcset="img/v5-doctora-arco-560.avif 560w, img/v5-doctora-arco-800.avif 696w" sizes="(max-width: 860px) 70vw, 340px">
+          <img src="img/v5-doctora-arco-560.jpg" srcset="img/v5-doctora-arco-560.jpg 560w, img/v5-doctora-arco-800.jpg 696w" sizes="(max-width: 860px) 70vw, 340px" width="560" height="747" fetchpriority="high" alt="Dra. Nathaly Ángel sonriendo en su consultorio con uniforme negro">
+        </picture>
+      </div>
+      <div class="halo" aria-hidden="true" style="left:calc(28% - 11px);top:calc(8% - 11px)"></div>
+      <div class="flota flota--estado" data-paralaje="10">
+        <small>Consultorio 1306 · Piso 13</small>
+        Torre Médica Comedal, El Poblado
+        <span class="estado" data-estado><i aria-hidden="true"></i><span data-estado-txt>Lunes a sábado desde las 8:30 a. m.</span></span>
+      </div>
+      <div class="flota flota--google" data-paralaje="6">
+        <small>Google</small>
+        <span class="pend">Calificación: PENDIENTE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1b · FRANJA DE CONFIANZA -->
+<div class="confianza rv" id="confianza">
+  <ul class="wrap" aria-label="Por qué elegir a la Dra. Nathaly">
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><span><b>Especialista UdeA</b><span>Rehabilitación Oral</span></span></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 11c1.5-2 2.5-2 4 0s2.5 2 4 0"/></svg></span><span><b>Planificación digital</b><span>Ves el resultado antes</span></span></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg></span><span><b>Aislamiento absoluto</b><span>Restauraciones que duran</span></span></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V8a7 7 0 0 1 14 0v13"/><path d="M3 21h18"/></svg></span><span><b>Piso 13, El Poblado</b><span>Torre Médica Comedal</span></span></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg></span><span><b>Google</b><span class="pend">Calificación PENDIENTE</span></span></li>
+  </ul>
+</div>
+
+<!-- 2 · DRA. NATHALY -->
+<section class="doctora" id="dra-nathaly" aria-labelledby="dra-h">
+  <div class="wrap doctora__grid">
+    <div class="retrato rv">
+      <div class="retrato__foto">
+        <picture>
+          <source type="image/avif" srcset="img/v5-doctora-640.avif 640w, img/v5-doctora-904.avif 904w" sizes="(max-width: 1080px) 90vw, 440px">
+          <img src="img/v5-doctora-640.jpg" srcset="img/v5-doctora-640.jpg 640w, img/v5-doctora-904.jpg 904w" sizes="(max-width: 1080px) 90vw, 440px" width="640" height="657" loading="lazy" alt="Dra. Nathaly Ángel con uniforme negro sosteniendo un modelo dental en su consultorio">
+        </picture>
+      </div>
+      <div class="flota" data-paralaje="8"><small>Formación</small><b>Rehabilitación Oral</b>Universidad de Antioquia</div>
+    </div>
+    <div>
+      <p class="eyebrow rv">Dra. Nathaly</p>
+      <h2 class="h2 rv" id="dra-h" style="--d:80ms">Hola, soy la <em class="brilla">Dra. Nathaly Ángel.</em></h2>
+      <p class="bio rv" style="--d:140ms">Antes de proponerte algo, te escucho: qué te molesta, cómo muerdes y cómo quieres verte. Luego planificamos tu tratamiento en digital para que veas hacia dónde vamos.</p>
+      <p class="bio rv" style="--d:180ms">Atiendo desde un diente hasta rehabilitaciones completas, combinando función, estética e implantes en un mismo plan, con aislamiento absoluto en cada procedimiento.</p>
+      <ul class="credenciales rv" style="--d:220ms">
+        <li><span>Formación</span><span>Odontóloga · Especialista en Rehabilitación Oral, Universidad de Antioquia</span></li>
+        <li><span>Enfoque</span><span>Función, estética e implantes</span></li>
+        <li><span>Técnicas</span><span>Planificación digital · Aislamiento absoluto</span></li>
+      </ul>
+      <div class="firma rv" style="--d:260ms">
+        <svg viewBox="0 0 180 56" role="img" aria-label="Firma de la Dra. Nathaly Ángel (pendiente)"><path class="dibuja-firma" d="M6 40c10-22 18-30 22-26s-6 26-2 26 14-30 20-28-4 24 2 24 10-16 16-16-2 14 4 14 8-10 14-12c6-2 4 10 10 10s12-18 18-18 0 16 8 16 14-8 20-12"/></svg>
+        <span class="pend">PENDIENTE: firma escaneada</span>
+      </div>
+      <a class="btn rv" style="--d:300ms" href="https://wa.link/3v43na" data-wa="doctora">Habla conmigo por WhatsApp <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · MURO DE MARCA -->
+<section class="muro" id="muro" aria-label="Nathaly Ángel, rehabilitación oral y estética">
+  <div class="muro__sello">
+    <svg class="mono relieve" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg>
+    <div class="marca relieve" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></div>
+    <p class="muro__lema">Sonrisas naturales y rehabilitación estética compleja.</p>
+  </div>
+</section>
+
+<!-- 4 · SERVICIOS -->
+<section class="servicios" id="servicios" aria-labelledby="serv-h">
+  <div class="wrap">
+    <div class="cabeza">
+      <div>
+        <p class="eyebrow rv">Servicios</p>
+        <h2 class="h2 rv" id="serv-h" style="--d:80ms">¿Qué te gustaría <em class="brilla">resolver?</em></h2>
+      </div>
+      <p class="lead rv" style="--d:140ms">Elige lo que te pasa, en tus palabras. Te mostramos el tratamiento que suele resolverlo y lo hablamos en tu valoración.</p>
+    </div>
+
+    <div class="selector rv" id="selector">
+      <ul class="objetivos" role="tablist" aria-label="¿Qué te gustaría resolver?">
+        <li><button role="tab" id="obj-0" aria-selected="true" aria-controls="escena" data-obj="0">Me falta uno o varios dientes<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button></li>
+        <li><button role="tab" id="obj-1" aria-selected="false" aria-controls="escena" tabindex="-1" data-obj="1">Mis dientes están desgastados o fracturados<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button></li>
+        <li><button role="tab" id="obj-2" aria-selected="false" aria-controls="escena" tabindex="-1" data-obj="2">No me gusta cómo se ve mi sonrisa<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button></li>
+        <li><button role="tab" id="obj-3" aria-selected="false" aria-controls="escena" tabindex="-1" data-obj="3">Mis coronas o prótesis ya no me quedan bien<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button></li>
+        <li><button role="tab" id="obj-4" aria-selected="false" aria-controls="escena" tabindex="-1" data-obj="4">Quiero una valoración general<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button></li>
+      </ul>
+      <div class="escena" id="escena" role="tabpanel" aria-labelledby="obj-0" aria-live="polite">
+        <div class="escena__foto" id="escenaFoto"></div>
+        <div class="tarjetas-ui on" id="escenaUI"></div>
+      </div>
+    </div>
+
+    <!-- tarjeta estrella -->
+    <article class="estrella rv" aria-labelledby="estrella-h">
+      <div class="estrella__txt">
+        <span class="estrella__chip"><i aria-hidden="true"></i>Tratamiento estrella</span>
+        <h3 id="estrella-h">Rehabilitación oral</h3>
+        <p>Cuando los dientes están desgastados, fracturados o perdidos, reconstruimos tu boca con un solo plan: la mordida vuelve a funcionar y la sonrisa se ve natural.</p>
+        <p class="num">Caso 01 · Reanatomización con resinas</p>
+        <a class="btn" href="https://wa.link/3v43na" data-wa="servicio" data-motivo="Rehabilitación oral" style="align-self:flex-start">Quiero una valoración para esto <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+      </div>
+      <div class="cmp" data-cmp style="--pos:50%">
+        <picture><source type="image/avif" srcset="img/v5-caso1-antes-640.avif 640w, img/v5-caso1-antes-1180.avif 1000w" sizes="(max-width: 1080px) 92vw, 620px"><img class="cmp__antes" src="img/v5-caso1-antes-640.jpg" width="640" height="500" loading="lazy" alt="Caso 01 antes: dientes desgastados y cortos"></picture>
+        <picture><source type="image/avif" srcset="img/v5-caso1-despues-640.avif 640w, img/v5-caso1-despues-1180.avif 1000w" sizes="(max-width: 1080px) 92vw, 620px"><img class="cmp__desp" src="img/v5-caso1-despues-640.jpg" width="640" height="500" loading="lazy" alt="Caso 01 después: dientes con forma y largo recuperados"></picture>
+        <span class="cmp__linea" aria-hidden="true"></span>
+        <span class="cmp__tirador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+        <span class="cmp__et cmp__et--a" aria-hidden="true">Antes</span><span class="cmp__et cmp__et--d" aria-hidden="true">Después</span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después de la rehabilitación oral">
+      </div>
+    </article>
+
+    <!-- carrusel de tratamientos -->
+    <div class="carrusel" data-carrusel>
+      <div class="carrusel__head">
+        <h3 class="rv">Todos los tratamientos</h3>
+        <div class="carrusel__flechas">
+          <button class="flecha" type="button" data-prev aria-label="Tratamiento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#izq"/></svg></button>
+          <button class="flecha" type="button" data-next aria-label="Tratamiento siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button>
         </div>
-        <ul class="rows">
-          <li id="t-rehabilitacion"><span class="rows__name">Rehabilitación oral<small>Reconstruye dientes desgastados, fracturados o perdidos en un solo plan.</small></span></li>
-          <li id="t-estetica"><span class="rows__name">Estética dental<small>Carillas, resinas y diseño de sonrisa con forma y color a tu medida.</small></span></li>
-          <li id="t-implantes"><span class="rows__name">Implantes<small>Coronas fijas sobre implantes donde te faltan uno o varios dientes.</small></span></li>
-          <li id="t-digital"><span class="rows__name">Planificación digital<small>Escaneo y diseño del resultado antes de tocar un diente.</small></span></li>
-          <li id="t-aislamiento"><span class="rows__name">Aislamiento absoluto<small>Un dique de goma mantiene el diente seco para que la restauración dure.</small></span></li>
-          <li id="t-protesis"><span class="rows__name">Prótesis y coronas<small>Coronas, puentes y prótesis diseñadas para tu mordida.</small></span></li>
-        </ul>
       </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pos: 45% 60%"><img src="img/doctora-modelo.jpg" width="1208" height="736" loading="lazy" alt="Las manos de la doctora, con guantes negros, sostienen un modelo dental con una prótesis gris" data-source="client" data-subject="el trabajo sobre un modelo dental"></figure>
+      <div class="pista" data-pista tabindex="0" aria-roledescription="carrusel" aria-label="Tratamientos">
+        <article class="trat" role="group" aria-label="1 de 6">
+          <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-caso1-despues-640.avif"><img src="img/v5-caso1-despues-640.jpg" width="640" height="500" loading="lazy" alt="Sonrisa rehabilitada con dientes de forma natural"></picture></div>
+          <div class="trat__txt"><span class="num">01 · Función</span><h4>Rehabilitación oral</h4><p>Reconstruimos dientes desgastados, fracturados o perdidos en un solo plan.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Rehabilitación oral">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+        </article>
+        <article class="trat" role="group" aria-label="2 de 6">
+          <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-caso3-despues-640.avif"><img src="img/v5-caso3-despues-640.jpg" width="640" height="347" loading="lazy" alt="Sonrisa con dientes anteriores armónicos después de un tratamiento estético"></picture></div>
+          <div class="trat__txt"><span class="num">02 · Estética</span><h4>Estética dental</h4><p>Diseño de sonrisa, carillas y resinas con forma y color pensados para tu rostro.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Estética dental">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+        </article>
+        <article class="trat" role="group" aria-label="3 de 6">
+          <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-modelo-640.avif"><img src="img/v5-modelo-640.jpg" width="640" height="390" loading="lazy" alt="Las manos de la doctora sostienen un modelo dental con una prótesis"></picture></div>
+          <div class="trat__txt"><span class="num">03 · Implantes</span><h4>Implantes</h4><p>Coronas fijas sobre implantes donde te faltan uno o varios dientes.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Implantes">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+        </article>
+        <article class="trat" role="group" aria-label="4 de 6">
+          <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-sala-atencion-480.avif"><img src="img/v5-sala-atencion-480.jpg" width="480" height="820" loading="lazy" alt="Sala de atención del consultorio con ventanal hacia las montañas" style="object-position:50% 42%"></picture></div>
+          <div class="trat__txt"><span class="num">04 · Precisión</span><h4>Planificación digital</h4><p>Escaneo y diseño de tu resultado antes de empezar el tratamiento.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Planificación digital">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+        </article>
+        <article class="trat" role="group" aria-label="5 de 6">
+          <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-caso2-despues-640.avif"><img src="img/v5-caso2-despues-640.jpg" width="640" height="315" loading="lazy" alt="Dientes restaurados con acabado natural"></picture></div>
+          <div class="trat__txt"><span class="num">05 · Técnica</span><h4>Aislamiento absoluto</h4><p>Un dique de goma mantiene el diente seco para que la restauración dure más.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Aislamiento absoluto">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+        </article>
+        <article class="trat" role="group" aria-label="6 de 6">
+          <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-muro-logo-480.avif"><img src="img/v5-muro-logo-480.jpg" width="480" height="745" loading="lazy" alt="Muro de microcemento con el logo Nathaly Ángel en relieve" style="object-position:50% 45%"></picture></div>
+          <div class="trat__txt"><span class="num">06 · Función</span><h4>Prótesis y coronas</h4><p>Coronas, puentes y prótesis diseñadas para tu mordida y tu sonrisa.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Prótesis y coronas">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+        </article>
+      </div>
+      <div class="progreso" aria-hidden="true"><i data-progreso></i></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- photo-chapters: la visita al piso 13 en tres fotos del cliente a ancho de página, ninguna repetida en la página -->
-  <section class="section" id="consultorio" data-moment="photo-chapters" aria-labelledby="consultorio-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="consultorio-h">Tu visita al piso 13</h2><p>Microcemento, luz cálida y un ventanal hacia las montañas: así es el consultorio 1306 por dentro.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/arco-acceso-1600.jpg" alt="Arco de acceso al consultorio, iluminado por una línea de luz LED cálida" width="1600" height="2748" style="object-position: 50% 30%"></figure>
-          <h3>La llegada</h3>
-          <p>Un arco de luz cálida marca la entrada del consultorio, al salir del ascensor en el piso 13.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/sala-atencion-1600.jpg" alt="Sala de atención con la silla dental frente a un ventanal con vista a las montañas de Medellín" width="1600" height="2732" style="object-position: 50% 42%"></figure>
-          <h3>La sala de atención</h3>
-          <p>La silla mira a un ventanal con las montañas de Medellín. Aquí hacemos la valoración y cada tratamiento.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/muro-logo-1600.jpg" alt="Muro de microcemento con el logo Nathaly Ángel en relieve bajo una luz cálida" width="1600" height="2483" style="object-position: 50% 40%"></figure>
-          <h3>El muro del logo</h3>
-          <p>El monograma en relieve sobre microcemento, con la misma luz que recibe en la entrada.</p>
-        </li>
-      </ol>
+<!-- 5 · CÓMO ES TU TRATAMIENTO -->
+<section class="proceso" id="proceso" aria-labelledby="proc-h">
+  <div class="wrap">
+    <p class="eyebrow rv">Cómo es tu tratamiento</p>
+    <h2 class="h2 rv" id="proc-h" style="--d:80ms">De la primera cita a tu <em class="brilla">nueva sonrisa</em></h2>
+    <ol class="pasos" id="pasos">
+      <li class="pasos__luz" aria-hidden="true"><i></i></li>
+      <li class="paso rv"><div class="paso__nodo">01</div><h3>Valoración</h3><p>Escuchamos lo que quieres cambiar y revisamos tu boca, tu mordida y tus dientes.</p></li>
+      <li class="paso rv" style="--d:80ms"><div class="paso__nodo">02</div><h3>Diseño digital</h3><p>Planificamos en digital y te mostramos el resultado esperado antes de empezar.</p></li>
+      <li class="paso rv" style="--d:140ms"><div class="paso__nodo">03</div><h3>Tratamiento con aislamiento absoluto</h3><p>Cada cita con la zona aislada y seca, según el plan acordado, sin improvisar.</p></li>
+      <li class="paso rv" style="--d:190ms"><div class="paso__nodo">04</div><h3>Seguimiento</h3><p>Revisamos que todo funcione y te enseñamos a cuidar tu resultado.</p></li>
+    </ol>
+    <div class="proceso__cta rv">
+      <p>El primer paso es una valoración.</p>
+      <a class="btn" href="https://wa.link/3v43na" data-wa="proceso">Agendar valoración <svg aria-hidden="true"><use href="#flecha"/></svg></a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PRIMERA CITA: los pasos a la izquierda, las preguntas (todas abiertas) a la derecha -->
-  <section class="section" id="primera-cita" aria-labelledby="cita-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head"><h2 id="cita-h">Tu primera cita, paso a paso</h2><p>La primera cita es una valoración. Desde ahí, el plan avanza así:</p></div>
-        <ol class="steps-list">
-          <li><span class="step-num">1</span><div><h3>Valoración</h3><p>Revisamos tu boca y tu mordida, y escucho qué quieres cambiar.</p></div></li>
-          <li><span class="step-num">2</span><div><h3>Diseño digital</h3><p>Planificamos en digital y te muestro el resultado esperado.</p></div></li>
-          <li><span class="step-num">3</span><div><h3>Tratamiento</h3><p>Cada cita con aislamiento absoluto, según el plan acordado.</p></div></li>
-          <li><span class="step-num">4</span><div><h3>Seguimiento</h3><p>Controlamos que todo funcione y te enseño a cuidar el resultado.</p></div></li>
-        </ol>
+<!-- 6 · EL CONSULTORIO -->
+<section class="consultorio" id="consultorio" aria-labelledby="cons-h">
+  <div class="wrap" data-carrusel>
+    <div class="cabeza">
+      <div>
+        <p class="eyebrow rv">El consultorio</p>
+        <h2 class="h2 rv" id="cons-h" style="--d:80ms">Así se siente <em class="brilla">llegar</em></h2>
       </div>
-      <div class="faq span-6 start-7" id="preguntas">
-        <div class="faq__item"><h3>¿Qué es la rehabilitación oral?</h3><p>La especialidad que recupera la función y la estética cuando hay dientes perdidos, desgastados o dañados.</p></div>
-        <div class="faq__item"><h3>¿Qué es el aislamiento absoluto?</h3><p>Una lámina delgada de goma alrededor de los dientes que tratamos: los mantiene secos y la restauración se adhiere mejor.</p></div>
-        <div class="faq__item"><h3>¿Para qué sirve la planificación digital?</h3><p>Con fotos y escaneos diseñamos el resultado antes de empezar. Lo ves en la pantalla y cada paso es más predecible.</p></div>
-        <div class="faq__item"><h3>¿Cómo agendo la primera cita?</h3><p>Escríbenos por WhatsApp y buscamos un horario contigo.</p></div>
-        <div class="faq__item"><h3>¿Atienden los sábados?</h3><p>Sí, de 8:30 a. m. a 1:00 p. m. Los domingos el consultorio está cerrado.</p></div>
-        <div class="faq__item"><h3>¿Dónde queda el consultorio?</h3><p>En la Torre Médica Comedal, Calle 20 de El Poblado, consultorio 1306 del piso 13.</p></div>
+      <div class="carrusel__flechas rv">
+        <button class="flecha" type="button" data-prev aria-label="Foto anterior del consultorio"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#izq"/></svg></button>
+        <button class="flecha" type="button" data-next aria-label="Foto siguiente del consultorio"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button>
       </div>
     </div>
-  </section>
+    <div class="pista" data-pista data-paralaje-pista tabindex="0" aria-roledescription="carrusel" aria-label="Recorrido por el consultorio">
+      <figure class="sala" role="group" aria-label="1 de 4">
+        <div class="sala__marco"><picture><source type="image/avif" srcset="img/v5-arco-acceso-834.avif"><img src="img/v5-arco-acceso-834.jpg" width="815" height="1400" loading="lazy" alt="Arco de acceso al consultorio iluminado con luz LED cálida, piso 13"></picture></div>
+        <figcaption><b>La llegada</b>El arco de luz del piso 13</figcaption>
+      </figure>
+      <figure class="sala" role="group" aria-label="2 de 4">
+        <div class="sala__marco"><picture><source type="image/avif" srcset="img/v5-recepcion-834.avif"><img src="img/v5-recepcion-834.jpg" width="834" height="1400" loading="lazy" alt="Recepción con muro de microcemento, logo y lámpara curva de luz LED" style="object-position:50% 30%"></picture></div>
+        <figcaption><b>La recepción</b>Bajo la lámpara de luz cálida</figcaption>
+      </figure>
+      <figure class="sala" role="group" aria-label="3 de 4">
+        <div class="sala__marco"><picture><source type="image/avif" srcset="img/v5-sala-atencion-834.avif"><img src="img/v5-sala-atencion-834.jpg" width="820" height="1400" loading="lazy" alt="Sala de atención con la silla frente a un ventanal con vista a las montañas de Medellín"></picture></div>
+        <figcaption><b>La sala de atención</b>Con vista a las montañas</figcaption>
+      </figure>
+      <figure class="sala" role="group" aria-label="4 de 4">
+        <div class="sala__marco"><picture><source type="image/avif" srcset="img/v5-muro-logo-834.avif"><img src="img/v5-muro-logo-834.jpg" width="834" height="1294" loading="lazy" alt="Muro de microcemento con el logo Nathaly Ángel en relieve" style="object-position:50% 40%"></picture></div>
+        <figcaption><b>El muro del logo</b>Nuestra esencia, en relieve</figcaption>
+      </figure>
+    </div>
+    <div class="progreso" aria-hidden="true"><i data-progreso></i></div>
+    <div class="consultorio__info">
+      <div class="rv"><h3>El espacio</h3><p>Microcemento, curvas y luz cálida en lugar del ambiente frío de una clínica tradicional. Un lugar tranquilo para conversar y tratarte sin afanes.</p></div>
+      <div class="rv" style="--d:80ms"><h3>La ubicación</h3><p>Torre Médica Comedal, piso 13, en El Poblado. Una zona central y fácil de llegar desde cualquier punto de Medellín.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · RESULTADOS (carbón) -->
+<section class="resultados oscura" id="resultados" aria-labelledby="res-h">
+  <div class="wrap resultados__grid">
+    <div>
+      <p class="eyebrow rv">Resultados</p>
+      <h2 class="h2 rv" id="res-h" style="--d:80ms">Transformaciones <em class="brilla">reales.</em></h2>
+      <p class="rv" style="--d:140ms">Pacientes reales, sin retoques. Arrastra la línea de luz para comparar cómo llegaron y cómo terminaron.</p>
+      <ul class="casos rv" role="tablist" aria-label="Casos clínicos" style="--d:180ms">
+        <li><button role="tab" aria-selected="true" aria-controls="cmpRes" data-caso="0"><img src="img/caso1-despues-mini.jpg" width="40" height="40" alt="" loading="lazy">Caso 01</button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="cmpRes" tabindex="-1" data-caso="1"><img src="img/caso2-despues-mini.jpg" width="40" height="40" alt="" loading="lazy">Caso 02</button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="cmpRes" tabindex="-1" data-caso="2"><img src="img/caso3-despues-mini.jpg" width="40" height="40" alt="" loading="lazy">Caso 03</button></li>
+      </ul>
+      <dl class="historia rv" id="historia" style="--d:220ms">
+        <div><dt>Tratamiento</dt><dd data-h="nombre">Reanatomización con resinas</dd></div>
+        <div><dt>Cómo llegó</dt><dd><span class="pend">PENDIENTE: confirmar con la doctora</span></dd></div>
+        <div><dt>Qué hicimos</dt><dd><span class="pend">PENDIENTE: confirmar con la doctora</span></dd></div>
+        <div><dt>Tiempo</dt><dd><span class="pend">PENDIENTE: confirmar con la doctora</span></dd></div>
+      </dl>
+      <div class="resultados__acc rv">
+        <a class="btn btn--claro" href="https://wa.link/3v43na" data-wa="resultados">Quiero un resultado así <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        <a class="link" href="https://www.instagram.com/odnathalyangel/" target="_blank" rel="noopener">Más casos en Instagram <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+      </div>
+      <p class="aviso">Los resultados varían según cada caso.</p>
+    </div>
+    <div class="rv" style="--d:120ms">
+      <div class="cmp" id="cmpRes" role="tabpanel" data-cmp data-pista-auto style="--pos:50%">
+        <picture><source type="image/avif" srcset="img/v5-caso1-antes-640.avif 640w, img/v5-caso1-antes-1180.avif 1000w" sizes="(max-width: 1080px) 92vw, 720px"><img class="cmp__antes" src="img/v5-caso1-antes-640.jpg" width="640" height="500" loading="lazy" alt="Caso 01 antes del tratamiento"></picture>
+        <picture><source type="image/avif" srcset="img/v5-caso1-despues-640.avif 640w, img/v5-caso1-despues-1180.avif 1000w" sizes="(max-width: 1080px) 92vw, 720px"><img class="cmp__desp" src="img/v5-caso1-despues-640.jpg" width="640" height="500" loading="lazy" alt="Caso 01 después del tratamiento"></picture>
+        <span class="cmp__linea" aria-hidden="true"></span>
+        <span class="cmp__tirador" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+        <span class="cmp__et cmp__et--a" aria-hidden="true">Antes</span><span class="cmp__et cmp__et--d" aria-hidden="true">Después</span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después del caso 01">
+      </div>
+      <div class="cmp__pie">
+        <span id="casoTitulo"><b>Caso 01</b> · Reanatomización con resinas</span>
+        <span class="cmp__nav">
+          <button class="flecha" type="button" data-caso-prev aria-label="Caso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#izq"/></svg></button>
+          <button class="flecha" type="button" data-caso-next aria-label="Caso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · VIDEOS: se agrega cuando la doctora envíe el material (PENDIENTE) -->
+
+<!-- 9 · TESTIMONIOS -->
+<section class="testimonios" id="testimonios" aria-labelledby="test-h">
+  <div class="wrap" data-carrusel>
+    <div class="cabeza">
+      <div>
+        <p class="eyebrow rv">Testimonios</p>
+        <h2 class="h2 rv" id="test-h" style="--d:80ms">Lo que dicen nuestros <em class="brilla">pacientes</em></h2>
+      </div>
+      <div class="google rv" style="--d:140ms">
+        <span class="google__nota" aria-hidden="true">–,–</span>
+        <span><span class="google__est" aria-hidden="true">★★★★★</span><br><span class="pend">PENDIENTE: calificación real de Google</span></span>
+      </div>
+    </div>
+    <div class="pista" data-pista tabindex="0" aria-roledescription="carrusel" aria-label="Reseñas de Google">
+      <figure class="resena resena--dest" role="group" aria-label="1 de 3"><blockquote>Aquí irá una reseña real de un paciente, copiada tal cual del perfil de Google del consultorio.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
+      <figure class="resena" role="group" aria-label="2 de 3"><blockquote>Segunda reseña real, idealmente sobre el trato y cómo se sintió el paciente en la consulta.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
+      <figure class="resena" role="group" aria-label="3 de 3"><blockquote>Tercera reseña real, mejor si menciona el resultado del tratamiento.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
+    </div>
+    <div class="testimonios__pie">
+      <div class="progreso" aria-hidden="true"><i data-progreso></i></div>
+      <div class="carrusel__flechas">
+        <button class="flecha" type="button" data-prev aria-label="Reseña anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#izq"/></svg></button>
+        <button class="flecha" type="button" data-next aria-label="Reseña siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></button>
+        <a class="btn btn--sec btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Nathaly+%C3%81ngel+Rehabilitaci%C3%B3n+Oral+Medell%C3%ADn" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · PREGUNTAS FRECUENTES -->
+<section class="faq" id="preguntas" aria-labelledby="faq-h">
+  <div class="wrap faq__grid">
+    <div class="faq__lado">
+      <p class="eyebrow rv">Preguntas frecuentes</p>
+      <h2 class="h2 rv" id="faq-h" style="--d:80ms">Antes de tu <em class="brilla">primera cita</em></h2>
+      <p class="rv" style="--d:140ms">¿Tienes otra duda? Escríbenos y te respondemos por WhatsApp.</p>
+      <a class="btn btn--sec rv" href="https://wa.link/3v43na" data-wa="faq">Escribir por WhatsApp</a>
+    </div>
+    <div class="acordeon rv" style="--d:120ms">
+      <details><summary>¿Qué es la rehabilitación oral?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Es la especialidad que recupera la función y la estética de la boca cuando hay dientes perdidos, desgastados o dañados. Puede combinar coronas, carillas, implantes y prótesis en un solo plan.</p></div></div></details>
+      <details><summary>¿Duele?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Trabajamos con anestesia local cuando el procedimiento lo requiere y te explicamos cada paso antes de empezar. La mayoría de pacientes describe solo una sensibilidad leve los días siguientes.</p></div></div></details>
+      <details><summary>¿Cuánto cuesta?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Depende de cada caso. En la valoración revisamos tu boca, definimos el plan y te entregamos el presupuesto.</p></div></div></details>
+      <details><summary>¿Puedo pagar por partes?<i aria-hidden="true"></i></summary><div class="resp"><div><p><span class="pend">PENDIENTE: confirmar formas de pago con la doctora</span></p></div></div></details>
+      <details><summary>¿Qué es el aislamiento absoluto?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Es una lámina delgada de goma (dique) que aísla los dientes que tratamos. Mantiene la zona seca y protegida, y ayuda a que las restauraciones se adhieran mejor y duren más.</p></div></div></details>
+      <details><summary>¿Para qué sirve la planificación digital?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Con fotos y escaneos diseñamos el tratamiento antes de empezar. Así ves el resultado esperado y cada paso es más preciso.</p></div></div></details>
+      <details><summary>¿Cuál es el horario?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Lunes, jueves y viernes de 8:30 a. m. a 5:00 p. m.; martes de 8:30 a. m. a 6:00 p. m.; miércoles de 8:30 a. m. a 4:30 p. m., y sábados de 8:30 a. m. a 1:00 p. m. Domingos cerrado.</p></div></div></details>
+      <details><summary>¿Dónde queda el consultorio?<i aria-hidden="true"></i></summary><div class="resp"><div><p>En la Torre Médica Comedal, Calle 20 #43F-113, consultorio 1306 (piso 13), El Poblado, Medellín.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · UBICACIÓN (carbón) -->
+<section class="ubicacion oscura" id="ubicacion" aria-labelledby="ubi-h">
+  <div class="wrap ubicacion__grid">
+    <div>
+      <p class="eyebrow rv">Ubicación</p>
+      <h2 class="h2 rv" id="ubi-h" style="--d:80ms">Te esperamos en <em class="brilla">El Poblado</em></h2>
+      <span class="estado rv" data-estado><i aria-hidden="true"></i><span data-estado-txt>Lunes a sábado desde las 8:30 a. m.</span></span>
+      <dl class="datos rv">
+        <div><dt>Dirección</dt><dd>Torre Médica Comedal<br>Cl. 20 #43F-113, consultorio 1306 · piso 13<br>El Poblado, Medellín, Antioquia</dd></div>
+        <div><dt>Horario</dt><dd>
+          <table class="horario" id="horario">
+            <caption class="sr">Horario de atención</caption>
+            <tbody>
+              <tr data-d="1"><td>Lunes</td><td>8:30 a. m. – 5:00 p. m.</td></tr>
+              <tr data-d="2"><td>Martes</td><td>8:30 a. m. – 6:00 p. m.</td></tr>
+              <tr data-d="3"><td>Miércoles</td><td>8:30 a. m. – 4:30 p. m.</td></tr>
+              <tr data-d="4"><td>Jueves</td><td>8:30 a. m. – 5:00 p. m.</td></tr>
+              <tr data-d="5"><td>Viernes</td><td>8:30 a. m. – 5:00 p. m.</td></tr>
+              <tr data-d="6"><td>Sábado</td><td>8:30 a. m. – 1:00 p. m.</td></tr>
+              <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
+            </tbody>
+          </table></dd></div>
+      </dl>
+      <div class="ubicacion__acc rv">
+        <a class="btn btn--claro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Torre+M%C3%A9dica+Comedal%2C+Cl.+20+%2343F-113%2C+El+Poblado%2C+Medell%C3%ADn" target="_blank" rel="noopener" data-evento="como_llegar">Cómo llegar con Google Maps <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        <a class="btn btn--borde-claro" href="https://waze.com/ul?q=Torre%20M%C3%A9dica%20Comedal%20Medell%C3%ADn&amp;navigate=yes" target="_blank" rel="noopener" data-evento="waze">Waze</a>
+      </div>
+    </div>
+    <div class="mapa rv" style="--d:120ms">
+      <div class="mapa__respaldo">Cargando el mapa de la Torre Médica Comedal…</div>
+      <iframe title="Mapa de Google: Torre Médica Comedal, El Poblado, Medellín" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        data-src="https://maps.google.com/maps?q=Torre%20M%C3%A9dica%20Comedal%2C%20Cl.%2020%20%2343F-113%2C%20El%20Poblado%2C%20Medell%C3%ADn&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+      <div class="flota mapa__nota"><svg class="mono" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg><span><b>Consultorio 1306</b><br>Piso 13 · Torre Médica Comedal</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · CONTACTO -->
+<section class="contacto" id="contacto" aria-labelledby="con-h">
+  <div class="wrap">
+    <p class="eyebrow rv">Contacto</p>
+    <h2 class="h2 rv" id="con-h" style="--d:80ms">Agenda tu <em class="brilla">valoración</em></h2>
+    <p class="lead rv" style="--d:140ms">Completa estos datos y armamos tu mensaje de WhatsApp. Solo tienes que enviarlo.</p>
+    <div class="contacto__grid">
+      <form class="form rv" id="form" novalidate>
+        <div class="campo">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required aria-describedby="e-nombre">
+          <p class="campo__error" id="e-nombre" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="f-ciudad">Ciudad o país <span>(opcional)</span></label>
+          <input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2">
+        </div>
+        <div class="campo">
+          <label for="f-motivo">Motivo o tratamiento de interés</label>
+          <select id="f-motivo" name="motivo" required aria-describedby="e-motivo">
+            <option value="">Elige una opción</option>
+            <option>Rehabilitación oral</option>
+            <option>Estética dental (diseño de sonrisa, carillas, resinas)</option>
+            <option>Implantes</option>
+            <option>Planificación digital</option>
+            <option>Prótesis y coronas</option>
+            <option>Valoración general</option>
+          </select>
+          <p class="campo__error" id="e-motivo" aria-live="polite"></p>
+        </div>
+        <fieldset class="campo">
+          <legend>Preferencia de horario</legend>
+          <div class="chips">
+            <label><input type="radio" name="franja" value="Mañana"><span>Mañana</span></label>
+            <label><input type="radio" name="franja" value="Tarde"><span>Tarde</span></label>
+            <label><input type="radio" name="franja" value="Sábado"><span>Sábado</span></label>
+            <label><input type="radio" name="franja" value="Me da igual" checked><span>Me da igual</span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="f-mensaje">Mensaje <span>(opcional)</span></label>
+          <textarea id="f-mensaje" name="mensaje" rows="3"></textarea>
+        </div>
+        <div class="form__pie">
+          <button class="btn" type="submit" id="enviar"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar por WhatsApp</button>
+          <p class="form__privacidad">Tus datos no se guardan en este sitio: solo arman el mensaje.</p>
+        </div>
+        <p class="form__estado" id="formEstado" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside>
+        <div class="chat rv" style="--d:120ms" aria-label="Vista previa de tu mensaje">
+          <div class="chat__head">
+            <span class="av"><svg class="mono" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg></span>
+            <span><b>Dra. Nathaly Ángel</b><small>Consultorio 1306 · responde por WhatsApp</small></span>
+          </div>
+          <div class="chat__cuerpo"><div class="burbuja" id="burbuja"><span id="burbujaTxt"></span><span class="cursor" aria-hidden="true"></span><small>vista previa</small></div></div>
+          <p class="chat__nota">Así se verá tu mensaje. Puedes enviar fotos de tu sonrisa directamente en el chat.</p>
+        </div>
+        <div class="canales">
+          <a class="canal" href="https://wa.link/3v43na" data-wa="canal"><span>WhatsApp<small>Agenda y resuelve dudas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
+          <a class="canal" href="https://www.instagram.com/odnathalyangel/" target="_blank" rel="noopener"><span>Instagram<small>@odnathalyangel</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
+          <a class="canal" href="#ubicacion"><span>Horario<small>Lun–vie desde 8:30 a. m. · sáb hasta la 1:00 p. m.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · CIERRE -->
+<section class="cierre" aria-labelledby="cierre-h">
+  <svg class="luz" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+    <path class="dibuja" id="luzCierre" d="M-40 560 C 240 600, 420 500, 600 548 S 860 640, 1020 548 S 1260 460, 1480 520"/>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <svg class="mono relieve rv" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg>
+    <h2 class="rv" id="cierre-h" style="--d:80ms">Hablemos de tu <em class="brilla">sonrisa.</em></h2>
+    <p class="rv" style="--d:140ms">Cuéntanos qué te gustaría mejorar y buscamos juntos un horario para tu valoración en el piso 13.</p>
+    <a class="btn rv" style="--d:200ms" href="https://wa.link/3v43na" data-wa="cierre">Agendar valoración <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+  </div>
+</section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Agenda tu valoración en el piso 13</h2>
-        <p>Escríbenos por WhatsApp, cuéntanos qué te gustaría mejorar y buscamos un horario contigo.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://wa.link/3v43na" target="_blank" rel="noopener">Agendar valoración<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+<footer class="pie">
+  <div class="wrap pie__grid">
+    <div>
+      <a class="nav__logo" href="#inicio" aria-label="Nathaly Ángel, ir al inicio" style="margin-bottom:18px">
+        <svg class="mono" id="monoPie" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg>
+        <span class="marca" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></span>
+      </a>
+      <p style="max-width:24em">Sonrisas naturales y rehabilitación estética compleja. Función, estética e implantes.</p>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top" aria-label="Nathaly Ángel, inicio">
-            <svg class="na-mono" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg>
-            <span class="na-word" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></span>
-          </a>
-          <p class="footer__lede">Sonrisas naturales y rehabilitación estética compleja.</p>
-        </div>
-        <div class="span-4 start-5 stack-4" id="visita">
-          <h3 class="t-label">Consultorio 1306 · Piso 13</h3>
-          <address class="footer__addr">Torre Médica Comedal<br>Cl. 20 #43F-113, El Poblado<br>Medellín</address>
-          <p class="footer__ways"><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Torre+M%C3%A9dica+Comedal%2C+Cl.+20+%2343F-113%2C+El+Poblado%2C+Medell%C3%ADn" target="_blank" rel="noopener">Cómo llegar con Google Maps</a><a class="link" href="https://waze.com/ul?q=Torre%20M%C3%A9dica%20Comedal%20Medell%C3%ADn&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a><a class="link" href="https://www.instagram.com/odnathalyangel/" target="_blank" rel="noopener">Instagram</a></p>
-        </div>
-        <div class="span-4 start-9 stack-4">
-          <h3 class="t-label" data-abierto>Horario de atención</h3>
-          <dl class="hours" data-tz="America/Bogota">
-            <dt data-days="mon">Lunes</dt><dd>8:30 a. m. – 5:00 p. m.</dd>
-            <dt data-days="tue">Martes</dt><dd>8:30 a. m. – 6:00 p. m.</dd>
-            <dt data-days="wed">Miércoles</dt><dd>8:30 a. m. – 4:30 p. m.</dd>
-            <dt data-days="thu">Jueves</dt><dd>8:30 a. m. – 5:00 p. m.</dd>
-            <dt data-days="fri">Viernes</dt><dd>8:30 a. m. – 5:00 p. m.</dd>
-            <dt data-days="sat">Sábado</dt><dd>8:30 a. m. – 1:00 p. m.</dd>
-            <dt data-days="sun">Domingo</dt><dd>Cerrado</dd>
-          </dl>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; <span data-anio>2026</span> Nathaly Ángel · Rehabilitación oral y estética</span>
-      </div>
+    <div>
+      <h3>Explora</h3>
+      <ul><li><a href="#dra-nathaly">Dra. Nathaly</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#testimonios">Testimonios</a></li><li><a href="#ubicacion">Ubicación</a></li><li><a href="#contacto">Contacto</a></li></ul>
+    </div>
+    <div>
+      <h3>Servicios</h3>
+      <ul><li><a href="#servicios">Rehabilitación oral</a></li><li><a href="#servicios">Estética dental</a></li><li><a href="#servicios">Implantes</a></li><li><a href="#servicios">Planificación digital</a></li><li><a href="#servicios">Prótesis y coronas</a></li></ul>
+    </div>
+    <div>
+      <h3>Consultorio</h3>
+      <p>Torre Médica Comedal<br>Cl. 20 #43F-113, consultorio 1306<br>El Poblado, Medellín</p>
+      <p style="margin-top:12px">Lun, jue y vie 8:30 a. m.–5:00 p. m.<br>Mar 8:30 a. m.–6:00 p. m. · Mié 8:30 a. m.–4:30 p. m.<br>Sáb 8:30 a. m.–1:00 p. m.</p>
+      <ul style="margin-top:12px"><li><a href="https://wa.link/3v43na" data-wa="footer">WhatsApp</a></li><li><a href="https://www.instagram.com/odnathalyangel/" target="_blank" rel="noopener">Instagram</a></li></ul>
+    </div>
+    <div class="pie__gigante" aria-hidden="true">Nathaly<i>Ángel</i></div>
+    <div class="pie__legal">
+      <span>© <span id="anio">2026</span> Dra. Nathaly Ángel · Rehabilitación oral y estética · Medellín</span>
+      <span><span class="pend">PENDIENTE: política de privacidad</span> · <button type="button" id="abrirCookies">Preferencias de cookies</button></span>
     </div>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Acción rápida">
-  <a class="btn btn--primary" href="https://wa.link/3v43na" target="_blank" rel="noopener">Agendar valoración</a>
+<a class="wa" id="waFlota" href="https://wa.link/3v43na" data-wa="flotante" aria-label="Agendar cita por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar cita</a>
+
+<nav class="barra-movil" aria-label="Acciones rápidas">
+  <a href="https://wa.link/3v43na" data-wa="barra-movil">Agendar valoración</a>
+  <a href="https://wa.link/3v43na" data-wa="barra-movil-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Chat</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Torre+M%C3%A9dica+Comedal%2C+Cl.+20+%2343F-113%2C+El+Poblado%2C+Medell%C3%ADn" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Llegar</a>
 </nav>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script>
-/* Estado abierto/cerrado en español, con la hora de Medellín (America/Bogota) */
-(function () {
-  try {
-    var H = { 0: null, 1: [8.5, 17], 2: [8.5, 18], 3: [8.5, 16.5], 4: [8.5, 17], 5: [8.5, 17], 6: [8.5, 13] };
-    var fmt = function (x) { var h = Math.floor(x), m = Math.round((x - h) * 60), s = h >= 12 ? 'p. m.' : 'a. m.', hh = h > 12 ? h - 12 : h; return hh + ':' + (m < 10 ? '0' : '') + m + ' ' + s; };
-    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
-    var g = function (t) { for (var i = 0; i < p.length; i++) if (p[i].type === t) return p[i].value; };
-    var dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), ahora = (+g('hour') % 24) + (+g('minute')) / 60;
-    var hoy = H[dia], abierto = !!hoy && ahora >= hoy[0] && ahora < hoy[1], msg;
-    if (abierto) msg = 'Abierto ahora, hasta las ' + fmt(hoy[1]);
-    else {
-      var nom = ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'];
-      for (var k = 0; k < 8 && !msg; k++) { var d = (dia + k) % 7, h = H[d]; if (h && (k > 0 || ahora < h[0])) msg = 'Cerrado ahora, abrimos ' + (k === 0 ? 'hoy' : k === 1 ? 'mañana' : nom[d]) + ' a las ' + fmt(h[0]); }
-    }
-    document.querySelectorAll('[data-abierto]').forEach(function (el) { var t = el.lastChild; if (t && t.nodeType === 3) t.nodeValue = msg; else el.textContent = msg; });
-    document.documentElement.classList.toggle('is-open', abierto);
-  } catch (e) {}
-  var a = document.querySelector('[data-anio]'); if (a) a.textContent = new Date().getFullYear();
-})();
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-/* Comparador antes / después: arrastre, teclado (input range) y cambio de caso */
-(function () {
-  var cmp = document.getElementById('cmp'); if (!cmp) return;
-  var range = document.getElementById('cmpRange'), before = cmp.querySelector('.cmp__before'), after = cmp.querySelector('.cmp__after'), title = document.getElementById('cmpTitle');
-  var set = function (v) { cmp.style.setProperty('--pos', v + '%'); range.value = Math.round(v); };
-  var drag = false, rect;
-  var move = function (e) { var x = (e.clientX - rect.left) / rect.width * 100; set(Math.max(0, Math.min(100, x)).toFixed(1)); };
-  range.addEventListener('input', function () { set(range.value); });
-  cmp.addEventListener('pointerdown', function (e) { drag = true; rect = cmp.getBoundingClientRect(); move(e); cmp.setPointerCapture(e.pointerId); });
-  cmp.addEventListener('pointermove', function (e) { if (drag) move(e); });
-  cmp.addEventListener('pointerup', function () { drag = false; });
-  cmp.addEventListener('pointercancel', function () { drag = false; });
-  var tabs = [].slice.call(document.querySelectorAll('.cases button'));
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () {
-      if (t.getAttribute('aria-pressed') === 'true') return;
-      tabs.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
-      t.setAttribute('aria-pressed', 'true');
-      var a = t.dataset.a, d = t.dataset.d, n = i + 1;
-      cmp.classList.add('is-swapping');
-      var pre = new Image(); pre.src = d + '.jpg';
-      setTimeout(function () {
-        before.srcset = a + '-640.jpg 640w, ' + a + '.jpg ' + t.dataset.w + 'w'; before.src = a + '.jpg';
-        after.srcset = d + '-640.jpg 640w, ' + d + '.jpg ' + t.dataset.w + 'w'; after.src = d + '.jpg';
-        before.alt = 'Caso ' + n + ', antes del tratamiento'; after.alt = 'Caso ' + n + ', después: ' + t.dataset.t;
-        range.setAttribute('aria-label', 'Comparar antes y después del caso ' + n);
-        title.textContent = 'Caso ' + n + ' · ' + t.dataset.t;
-        set(50); cmp.classList.remove('is-swapping');
-      }, 200);
-    });
-  });
-})();
-</script>
+<div class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-t" hidden>
+  <p id="cookies-t">Usamos cookies de analítica solo si las aceptas, para saber qué partes del sitio ayudan más a los pacientes.</p>
+  <div class="cookies__acc">
+    <button class="btn btn--sec btn--sm" type="button" data-cookies="no">Rechazar</button>
+    <button class="btn btn--sec btn--sm" type="button" data-cookies="si">Aceptar</button>
+  </div>
+</div>
+
+<script src="js/datos.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

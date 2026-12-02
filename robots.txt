@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dranathalyangel.pages.dev/sitemap.xml

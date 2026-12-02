@@ -1,0 +1,12 @@
+{
+  "name": "Dra. Nathaly Ángel · Rehabilitación Oral y Estética",
+  "short_name": "Nathaly Ángel",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F4F2EE",
+  "theme_color": "#F4F2EE",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
