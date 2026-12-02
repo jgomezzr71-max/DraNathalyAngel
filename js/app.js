@@ -67,7 +67,13 @@
   $$('[data-evento]').forEach(function (a) { a.addEventListener('click', function () { track(a.dataset.evento); }); });
 
   /* ---------- longitud de las líneas de luz ---------- */
-  $$('.luz path.dibuja').forEach(function (p) { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 10); } catch (e) {} });
+  $$('.luz path.dibuja').forEach(function (p) {
+    try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 10); } catch (e) {}
+    ['resplandor', 'resplandor-2'].forEach(function (cls) { var c = p.cloneNode(); c.removeAttribute('id'); c.classList.add(cls); p.parentNode.insertBefore(c, p); p['_' + cls] = c; });
+  });
+  // los clones se encienden junto con el trazo original
+  var moLuz = new MutationObserver(function (ms) { ms.forEach(function (m) { var p = m.target, on = p.classList.contains('on'); p._resplandor.classList.toggle('on', on); p['_resplandor-2'].classList.toggle('on', on); }); });
+  $$('.luz path.dibuja:not(.resplandor):not(.resplandor-2)').forEach(function (p) { moLuz.observe(p, { attributes: true, attributeFilter: ['class'] }); });
 
   /* ---------- intro · piso 13 ---------- */
   var intro = $('#intro'), visto = false;
@@ -170,22 +176,12 @@
   }
   if (fino && !reduce) {
     var flotas = $$('[data-paralaje]', hero);
+    var luzHero = d.createElement('div'); luzHero.className = 'luz-cursor'; luzHero.setAttribute('aria-hidden', 'true'); hero.insertBefore(luzHero, hero.firstChild);
     seguir(hero, function (e, r) {
-      if (!e) { flotas.forEach(function (f) { f.style.setProperty('--px', '0px'); f.style.setProperty('--py', '0px'); }); return; }
-      hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      if (!e) { luzHero.classList.remove('on'); flotas.forEach(function (f) { f.style.setProperty('--px', '0px'); f.style.setProperty('--py', '0px'); }); return; }
+      luzHero.style.setProperty('--cx', (e.clientX - r.left) + 'px'); luzHero.style.setProperty('--cy', (e.clientY - r.top) + 'px'); luzHero.classList.add('on');
       var cx = (e.clientX - r.left) / r.width - .5, cy = (e.clientY - r.top) / r.height - .5;
       flotas.forEach(function (f) { var k = +f.dataset.paralaje; f.style.setProperty('--px', (cx * k).toFixed(1) + 'px'); f.style.setProperty('--py', (cy * k).toFixed(1) + 'px'); });
-    });
-    var muro = $('#muro'), capas = $$('.muro__capa', muro);
-    seguir(muro, function (e, r) {
-      if (!e) { muro.classList.remove('siguiendo'); muro.style.removeProperty('--sx'); muro.style.removeProperty('--sy');
-        capas.forEach(function (c) { c.style.setProperty('--px2', '0px'); c.style.setProperty('--py2', '0px'); pintarCapa(c); }); return; }
-      muro.classList.add('siguiendo');
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      muro.style.setProperty('--px', (x * 100) + '%'); muro.style.setProperty('--py', (y * 100) + '%');
-      // la luz está donde está el cursor: la sombra cae hacia el lado contrario
-      muro.style.setProperty('--sx', ((.5 - x) * 18).toFixed(1) + 'px'); muro.style.setProperty('--sy', (4 + (.5 - y) * 14).toFixed(1) + 'px');
-      capas.forEach(function (c) { var k = +c.dataset.capa; c.style.setProperty('--px2', ((x - .5) * 14 * k).toFixed(1) + 'px'); c.style.setProperty('--py2', ((y - .5) * 10 * k).toFixed(1) + 'px'); pintarCapa(c); });
     });
     var ret = $('.retrato');
     if (ret) seguir(ret, function (e, r) { var f = $('.flota', ret); if (!e) { f.style.setProperty('--px', '0px'); f.style.setProperty('--py', '0px'); return; }
@@ -202,7 +198,6 @@
   /* ---------- luz cálida que sigue al puntero en tarjetas ---------- */
   if (fino && !reduce) {
     $$('.spot').forEach(function (el) { seguir(el, function (e, r) { if (!e) return; el.style.setProperty('--lx', (e.clientX - r.left) + 'px'); el.style.setProperty('--ly', (e.clientY - r.top) + 'px'); }); });
-    $$('.oscura').forEach(function (el) { seguir(el, function (e, r) { if (!e) return; el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
   }
 
   /* ---------- selector "¿Qué te gustaría resolver?" ---------- */
@@ -353,9 +348,21 @@
     nodos.forEach(function (nd, i) { nd.classList.toggle('on', p >= i / Math.max(1, nodos.length - 1) - .02); });
   }
 
-  /* ---------- muro: se enciende al entrar, profundidad con el scroll, interruptor ---------- */
-  var muroEl = $('#muro');
+  /* ---------- muro: se enciende al entrar; sombras, profundidad e interruptor por transform ---------- */
+  var muroEl = $('#muro'), capasMuro = [], luzMuro = null;
   if (muroEl) {
+    // cada pieza recibe dos sombras y un halo: copias desenfocadas una sola vez que solo se desplazan
+    $$('.muro__pieza', muroEl).forEach(function (pieza) {
+      var original = pieza.firstElementChild;
+      ['muro__copia muro__copia--2', 'muro__copia muro__copia--1', 'muro__copia muro__copia--halo'].forEach(function (cls) {
+        var c = original.cloneNode(true); c.removeAttribute('id');
+        $$('defs, .reflejo', c).forEach(function (x) { var g = x.closest('g[clip-path]') || x; g.remove(); });
+        var w = d.createElement('span'); w.className = cls; w.setAttribute('aria-hidden', 'true'); w.appendChild(c);
+        pieza.insertBefore(w, original);
+      });
+      capasMuro.push({ capa: pieza.parentNode, k: +pieza.parentNode.dataset.capa, s1: $('.muro__copia--1', pieza), s2: $('.muro__copia--2', pieza), px: 0, py: 0, sc: 0 });
+    });
+    luzMuro = d.createElement('div'); luzMuro.className = 'luz-cursor'; luzMuro.setAttribute('aria-hidden', 'true'); muroEl.insertBefore(luzMuro, muroEl.firstChild);
     new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { muroEl.classList.add('encendido'); o.disconnect(); } }); }, { threshold: .4 }).observe(muroEl);
     var sw = $('#interruptor'), swTxt = $('[data-txt]', sw);
     sw.addEventListener('click', function () {
@@ -364,18 +371,25 @@
       swTxt.textContent = off ? 'Encender la luz' : 'Apagar la luz';
       track('interruptor_muro', { estado: off ? 'apagado' : 'encendido' });
     });
+    if (fino && !reduce) seguir(muroEl, function (e, r) {
+      var x = e ? (e.clientX - r.left) / r.width : .5, y = e ? (e.clientY - r.top) / r.height : .35;
+      if (e) { luzMuro.style.transform = 'translate3d(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px,0)'; luzMuro.classList.add('on'); }
+      else luzMuro.classList.remove('on');
+      // la luz está donde apuntas: la sombra cae hacia el lado contrario
+      var sx = (.5 - x) * 18, sy = 4 + (.5 - y) * 14;
+      capasMuro.forEach(function (c) {
+        c.s1.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0)';
+        if (c.s2) c.s2.style.transform = 'translate3d(' + (sx * 2).toFixed(1) + 'px,' + (sy * 2.4).toFixed(1) + 'px,0)';
+        c.px = e ? (x - .5) * 14 * c.k : 0; c.py = e ? (y - .5) * 10 * c.k : 0; pintarCapa(c);
+      });
+    });
   }
-  /* cada capa del muro suma el desplazamiento del scroll y el del cursor */
-  function pintarCapa(c) {
-    var sx = parseFloat(c.style.getPropertyValue('--px2')) || 0, sy = parseFloat(c.style.getPropertyValue('--py2')) || 0, sc = parseFloat(c.style.getPropertyValue('--sc')) || 0;
-    c.style.setProperty('--dx', sx + 'px'); c.style.setProperty('--dy', (sy + sc) + 'px');
-  }
-  var capasMuro = muroEl ? $$('.muro__capa', muroEl) : [];
+  function pintarCapa(c) { c.capa.style.transform = 'translate3d(' + c.px.toFixed(1) + 'px,' + (c.py + c.sc).toFixed(1) + 'px,0)'; }
   function muroScroll() {
     if (reduce || !muroEl) return;
     var r = muroEl.getBoundingClientRect(), vh = innerHeight; if (r.bottom < 0 || r.top > vh) return;
-    var p = (r.top + r.height / 2 - vh / 2) / vh; // -1..1 alrededor del centro de la pantalla
-    capasMuro.forEach(function (c) { c.style.setProperty('--sc', (p * 40 * +c.dataset.capa).toFixed(1)); pintarCapa(c); });
+    var p = (r.top + r.height / 2 - vh / 2) / vh;
+    capasMuro.forEach(function (c) { c.sc = p * 40 * c.k; pintarCapa(c); });
   }
 
   /* ---------- acordeón con altura animada ---------- */
@@ -421,8 +435,14 @@
   });
 
   /* ---------- mapa: carga perezosa ---------- */
-  var ifr = $('.mapa iframe');
-  if (ifr) new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { ifr.src = ifr.dataset.src; o.disconnect(); } }); }, { rootMargin: '400px' }).observe(ifr);
+  // el mapa de Google pesa varios MB: en el celular se carga con un toque; en computador, cuando se ve y el navegador está libre
+  var ifr = $('.mapa iframe'), cargarMapa = $('#cargarMapa');
+  function abrirMapa() { if (!ifr || ifr.src) return; ifr.src = ifr.dataset.src; ifr.closest('.mapa').classList.add('cargado'); track('ver_mapa'); }
+  if (cargarMapa) cargarMapa.addEventListener('click', abrirMapa);
+  if (ifr && matchMedia('(min-width: 1024px) and (hover: hover)').matches) {
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { o.disconnect();
+      (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(abrirMapa, { timeout: 2500 }); } }); }, { threshold: .35 }).observe(ifr);
+  }
 
   /* ---------- contacto: el mensaje se escribe en vivo ---------- */
   var form = $('#form'), burb = $('#burbujaTxt'), estadoF = $('#formEstado');
@@ -443,14 +463,15 @@
     var i = 0; while (i < mostrado.length && i < objetivo.length && mostrado[i] === objetivo[i]) i++;
     mostrado = mostrado.slice(0, i);
     (function paso() {
-      if (mostrado.length < objetivo.length) { mostrado = objetivo.slice(0, mostrado.length + 2); burb.textContent = mostrado; escribe = requestAnimationFrame(paso); }
+      if (mostrado.length < objetivo.length) { mostrado = objetivo.slice(0, mostrado.length + 5); burb.textContent = mostrado; escribe = requestAnimationFrame(paso); }
     })();
     burb.textContent = mostrado;
   }
   function actualizar() { objetivo = textoForm(); tipear(); }
   if (form) {
     form.addEventListener('input', actualizar); form.addEventListener('change', actualizar);
-    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { actualizar(); o.disconnect(); } }); }, { threshold: .3 }).observe(form);
+    // primera vista previa completa al instante; el efecto de escritura solo acompaña lo que la persona escribe
+    objetivo = textoForm(); mostrado = objetivo; burb.textContent = objetivo;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var errores = [], nombre = $('#f-nombre'), motivo = $('#f-motivo');

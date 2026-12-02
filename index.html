@@ -249,8 +249,10 @@
 
 <!-- 3 · MURO DE MARCA -->
 <section class="muro" id="muro" aria-label="Nathaly Ángel, rehabilitación oral y estética">
+  <div class="muro__luz" aria-hidden="true"></div>
+  <div class="muro__oscuro" aria-hidden="true"></div>
   <div class="muro__sello">
-    <span class="muro__capa" data-capa="1">
+    <span class="muro__capa" data-capa="1"><span class="muro__pieza">
       <svg class="mono-muro" viewBox="40 30 730 435" aria-hidden="true">
         <defs>
           <clipPath id="monoClip"><use href="#mono"/></clipPath>
@@ -261,8 +263,8 @@
         <use class="cuerpo" href="#mono"/>
         <g clip-path="url(#monoClip)"><g transform="skewX(-18)"><rect class="reflejo" x="40" y="20" width="360" height="460" fill="url(#reflejoGrad)"/></g></g>
       </svg>
-    </span>
-    <span class="muro__capa" data-capa=".45"><span class="marca" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></span></span>
+    </span></span>
+    <span class="muro__capa" data-capa=".45"><span class="muro__pieza"><span class="marca" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></span></span></span>
     <p class="muro__lema">Sonrisas naturales y rehabilitación estética compleja.</p>
   </div>
   <button class="interruptor" type="button" id="interruptor" aria-pressed="false"><span class="interruptor__tecla" aria-hidden="true"></span><span data-txt>Apagar la luz</span></button>
@@ -536,7 +538,8 @@
       </div>
     </div>
     <div class="mapa rv" style="--d:120ms">
-      <div class="mapa__respaldo">Cargando el mapa de la Torre Médica Comedal…</div>
+      <div class="mapa__respaldo" aria-hidden="true"><span class="mapa__pin"><svg class="mono" viewBox="40 30 730 435"><use href="#mono"/></svg></span></div>
+      <button class="btn btn--claro mapa__cargar" type="button" id="cargarMapa">Ver mapa interactivo <svg aria-hidden="true"><use href="#flecha"/></svg></button>
       <iframe title="Mapa de Google: Torre Médica Comedal, El Poblado, Medellín" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
         data-src="https://maps.google.com/maps?q=Torre%20M%C3%A9dica%20Comedal%2C%20Cl.%2020%20%2343F-113%2C%20El%20Poblado%2C%20Medell%C3%ADn&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
       <div class="flota mapa__nota"><svg class="mono" viewBox="40 30 730 435" aria-hidden="true"><use href="#mono"/></svg><span><b>Consultorio 1306</b><br>Piso 13 · Torre Médica Comedal</span></div>
