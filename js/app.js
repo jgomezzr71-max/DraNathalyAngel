@@ -103,7 +103,7 @@
     ultimaY = y;
     if (waF) waF.classList.toggle('ver', y > hero.offsetHeight * .75);
     var maxY = html.scrollHeight - innerHeight; nav.style.setProperty('--prog', maxY > 0 ? (y / maxY).toFixed(4) : 0);
-    proceso(); salasParallax();
+    proceso(); salasParallax(); muroScroll();
     ticking = false;
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -176,12 +176,16 @@
       var cx = (e.clientX - r.left) / r.width - .5, cy = (e.clientY - r.top) / r.height - .5;
       flotas.forEach(function (f) { var k = +f.dataset.paralaje; f.style.setProperty('--px', (cx * k).toFixed(1) + 'px'); f.style.setProperty('--py', (cy * k).toFixed(1) + 'px'); });
     });
-    var muro = $('#muro');
+    var muro = $('#muro'), capas = $$('.muro__capa', muro);
     seguir(muro, function (e, r) {
-      if (!e) { muro.style.removeProperty('--sx'); muro.style.removeProperty('--sy'); return; }
+      if (!e) { muro.classList.remove('siguiendo'); muro.style.removeProperty('--sx'); muro.style.removeProperty('--sy');
+        capas.forEach(function (c) { c.style.setProperty('--px2', '0px'); c.style.setProperty('--py2', '0px'); pintarCapa(c); }); return; }
+      muro.classList.add('siguiendo');
       var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       muro.style.setProperty('--px', (x * 100) + '%'); muro.style.setProperty('--py', (y * 100) + '%');
-      muro.style.setProperty('--sx', ((.5 - x) * 16).toFixed(1) + 'px'); muro.style.setProperty('--sy', (4 + (.5 - y) * 12).toFixed(1) + 'px');
+      // la luz está donde está el cursor: la sombra cae hacia el lado contrario
+      muro.style.setProperty('--sx', ((.5 - x) * 18).toFixed(1) + 'px'); muro.style.setProperty('--sy', (4 + (.5 - y) * 14).toFixed(1) + 'px');
+      capas.forEach(function (c) { var k = +c.dataset.capa; c.style.setProperty('--px2', ((x - .5) * 14 * k).toFixed(1) + 'px'); c.style.setProperty('--py2', ((y - .5) * 10 * k).toFixed(1) + 'px'); pintarCapa(c); });
     });
     var ret = $('.retrato');
     if (ret) seguir(ret, function (e, r) { var f = $('.flota', ret); if (!e) { f.style.setProperty('--px', '0px'); f.style.setProperty('--py', '0px'); return; }
@@ -349,9 +353,30 @@
     nodos.forEach(function (nd, i) { nd.classList.toggle('on', p >= i / Math.max(1, nodos.length - 1) - .02); });
   }
 
-  /* ---------- muro: la luz se intensifica al entrar ---------- */
+  /* ---------- muro: se enciende al entrar, profundidad con el scroll, interruptor ---------- */
   var muroEl = $('#muro');
-  if (muroEl) new IntersectionObserver(function (es) { es.forEach(function (e) { muroEl.style.setProperty('--luz', e.isIntersecting ? '1' : '.6'); }); }, { threshold: .35 }).observe(muroEl);
+  if (muroEl) {
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { muroEl.classList.add('encendido'); o.disconnect(); } }); }, { threshold: .4 }).observe(muroEl);
+    var sw = $('#interruptor'), swTxt = $('[data-txt]', sw);
+    sw.addEventListener('click', function () {
+      var off = !muroEl.classList.contains('apagado');
+      muroEl.classList.toggle('apagado', off); sw.setAttribute('aria-pressed', off);
+      swTxt.textContent = off ? 'Encender la luz' : 'Apagar la luz';
+      track('interruptor_muro', { estado: off ? 'apagado' : 'encendido' });
+    });
+  }
+  /* cada capa del muro suma el desplazamiento del scroll y el del cursor */
+  function pintarCapa(c) {
+    var sx = parseFloat(c.style.getPropertyValue('--px2')) || 0, sy = parseFloat(c.style.getPropertyValue('--py2')) || 0, sc = parseFloat(c.style.getPropertyValue('--sc')) || 0;
+    c.style.setProperty('--dx', sx + 'px'); c.style.setProperty('--dy', (sy + sc) + 'px');
+  }
+  var capasMuro = muroEl ? $$('.muro__capa', muroEl) : [];
+  function muroScroll() {
+    if (reduce || !muroEl) return;
+    var r = muroEl.getBoundingClientRect(), vh = innerHeight; if (r.bottom < 0 || r.top > vh) return;
+    var p = (r.top + r.height / 2 - vh / 2) / vh; // -1..1 alrededor del centro de la pantalla
+    capasMuro.forEach(function (c) { c.style.setProperty('--sc', (p * 40 * +c.dataset.capa).toFixed(1)); pintarCapa(c); });
+  }
 
   /* ---------- acordeón con altura animada ---------- */
   $$('.acordeon details').forEach(function (det) {
