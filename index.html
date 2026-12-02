@@ -121,21 +121,29 @@
       <span class="sep" aria-hidden="true"></span>
       <span class="marca" aria-hidden="true"><b>Nathaly<i>Ángel</i></b><small>REHABILITACIÓN ORAL Y ESTÉTICA</small></span>
     </a>
-    <nav aria-label="Principal">
+    <nav class="nav__principal" aria-label="Principal">
       <ul class="nav__menu">
-        <li><a href="#dra-nathaly">Dra. Nathaly</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#resultados">Resultados</a></li>
-        <li><a href="#testimonios">Testimonios</a></li>
-        <li><a href="#ubicacion">Ubicación</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li data-p="2"><a href="#dra-nathaly">Dra. Nathaly</a></li>
+        <li data-p="1"><a href="#servicios">Servicios</a></li>
+        <li data-p="1"><a href="#resultados">Resultados</a></li>
+        <li data-p="3"><a href="#testimonios">Testimonios</a></li>
+        <li data-p="1"><a href="#ubicacion">Ubicación</a></li>
+        <li data-p="2"><a href="#contacto">Contacto</a></li>
       </ul>
+      <span class="nav__ind" aria-hidden="true"></span>
     </nav>
     <div class="nav__acc">
       <a class="btn btn--sm" href="https://wa.link/3v43na" data-wa="nav">Agendar valoración</a>
       <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Abrir menú"><span></span><span></span></button>
     </div>
+    <span class="nav__progreso" aria-hidden="true"></span>
   </div>
+  <nav class="subnav" aria-label="Accesos rápidos">
+    <a href="#servicios">Servicios</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
 </header>
 
 <div class="panel-menu" id="panelMenu" aria-label="Menú" hidden>
@@ -274,7 +282,7 @@
     </div>
 
     <!-- tarjeta estrella -->
-    <article class="estrella rv" aria-labelledby="estrella-h">
+    <article class="estrella rv spot" aria-labelledby="estrella-h">
       <div class="estrella__txt">
         <span class="estrella__chip"><i aria-hidden="true"></i>Tratamiento estrella</span>
         <h3 id="estrella-h">Rehabilitación oral</h3>
@@ -302,27 +310,27 @@
         </div>
       </div>
       <div class="pista" data-pista tabindex="0" aria-roledescription="carrusel" aria-label="Tratamientos">
-        <article class="trat" role="group" aria-label="1 de 6">
+        <article class="trat spot" role="group" aria-label="1 de 6">
           <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-caso1-despues-640.avif"><img src="img/v5-caso1-despues-640.jpg" width="640" height="500" loading="lazy" alt="Sonrisa rehabilitada con dientes de forma natural"></picture></div>
           <div class="trat__txt"><span class="num">01 · Función</span><h4>Rehabilitación oral</h4><p>Reconstruimos dientes desgastados, fracturados o perdidos en un solo plan.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Rehabilitación oral">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
         </article>
-        <article class="trat" role="group" aria-label="2 de 6">
+        <article class="trat spot" role="group" aria-label="2 de 6">
           <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-caso3-despues-640.avif"><img src="img/v5-caso3-despues-640.jpg" width="640" height="347" loading="lazy" alt="Sonrisa con dientes anteriores armónicos después de un tratamiento estético"></picture></div>
           <div class="trat__txt"><span class="num">02 · Estética</span><h4>Estética dental</h4><p>Diseño de sonrisa, carillas y resinas con forma y color pensados para tu rostro.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Estética dental">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
         </article>
-        <article class="trat" role="group" aria-label="3 de 6">
+        <article class="trat spot" role="group" aria-label="3 de 6">
           <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-modelo-640.avif"><img src="img/v5-modelo-640.jpg" width="640" height="390" loading="lazy" alt="Las manos de la doctora sostienen un modelo dental con una prótesis"></picture></div>
           <div class="trat__txt"><span class="num">03 · Implantes</span><h4>Implantes</h4><p>Coronas fijas sobre implantes donde te faltan uno o varios dientes.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Implantes">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
         </article>
-        <article class="trat" role="group" aria-label="4 de 6">
+        <article class="trat spot" role="group" aria-label="4 de 6">
           <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-sala-atencion-480.avif"><img src="img/v5-sala-atencion-480.jpg" width="480" height="820" loading="lazy" alt="Sala de atención del consultorio con ventanal hacia las montañas" style="object-position:50% 42%"></picture></div>
           <div class="trat__txt"><span class="num">04 · Precisión</span><h4>Planificación digital</h4><p>Escaneo y diseño de tu resultado antes de empezar el tratamiento.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Planificación digital">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
         </article>
-        <article class="trat" role="group" aria-label="5 de 6">
+        <article class="trat spot" role="group" aria-label="5 de 6">
           <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-caso2-despues-640.avif"><img src="img/v5-caso2-despues-640.jpg" width="640" height="315" loading="lazy" alt="Dientes restaurados con acabado natural"></picture></div>
           <div class="trat__txt"><span class="num">05 · Técnica</span><h4>Aislamiento absoluto</h4><p>Un dique de goma mantiene el diente seco para que la restauración dure más.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Aislamiento absoluto">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
         </article>
-        <article class="trat" role="group" aria-label="6 de 6">
+        <article class="trat spot" role="group" aria-label="6 de 6">
           <div class="trat__foto"><picture><source type="image/avif" srcset="img/v5-muro-logo-480.avif"><img src="img/v5-muro-logo-480.jpg" width="480" height="745" loading="lazy" alt="Muro de microcemento con el logo Nathaly Ángel en relieve" style="object-position:50% 45%"></picture></div>
           <div class="trat__txt"><span class="num">06 · Función</span><h4>Prótesis y coronas</h4><p>Coronas, puentes y prótesis diseñadas para tu mordida y tu sonrisa.</p><a class="link" href="https://wa.link/3v43na" data-wa="carrusel" data-motivo="Prótesis y coronas">Agendar <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
         </article>
@@ -450,9 +458,9 @@
       </div>
     </div>
     <div class="pista" data-pista tabindex="0" aria-roledescription="carrusel" aria-label="Reseñas de Google">
-      <figure class="resena resena--dest" role="group" aria-label="1 de 3"><blockquote>Aquí irá una reseña real de un paciente, copiada tal cual del perfil de Google del consultorio.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
-      <figure class="resena" role="group" aria-label="2 de 3"><blockquote>Segunda reseña real, idealmente sobre el trato y cómo se sintió el paciente en la consulta.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
-      <figure class="resena" role="group" aria-label="3 de 3"><blockquote>Tercera reseña real, mejor si menciona el resultado del tratamiento.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
+      <figure class="resena resena--dest spot spot--oscura" role="group" aria-label="1 de 3"><blockquote>Aquí irá una reseña real de un paciente, copiada tal cual del perfil de Google del consultorio.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
+      <figure class="resena spot" role="group" aria-label="2 de 3"><blockquote>Segunda reseña real, idealmente sobre el trato y cómo se sintió el paciente en la consulta.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
+      <figure class="resena spot" role="group" aria-label="3 de 3"><blockquote>Tercera reseña real, mejor si menciona el resultado del tratamiento.</blockquote><footer><span class="pend">PENDIENTE: nombre, estrellas y fecha</span></footer></figure>
     </div>
     <div class="testimonios__pie">
       <div class="progreso" aria-hidden="true"><i data-progreso></i></div>
@@ -474,7 +482,7 @@
       <p class="rv" style="--d:140ms">¿Tienes otra duda? Escríbenos y te respondemos por WhatsApp.</p>
       <a class="btn btn--sec rv" href="https://wa.link/3v43na" data-wa="faq">Escribir por WhatsApp</a>
     </div>
-    <div class="acordeon rv" style="--d:120ms">
+    <div class="acordeon rv spot" style="--d:120ms">
       <details><summary>¿Qué es la rehabilitación oral?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Es la especialidad que recupera la función y la estética de la boca cuando hay dientes perdidos, desgastados o dañados. Puede combinar coronas, carillas, implantes y prótesis en un solo plan.</p></div></div></details>
       <details><summary>¿Duele?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Trabajamos con anestesia local cuando el procedimiento lo requiere y te explicamos cada paso antes de empezar. La mayoría de pacientes describe solo una sensibilidad leve los días siguientes.</p></div></div></details>
       <details><summary>¿Cuánto cuesta?<i aria-hidden="true"></i></summary><div class="resp"><div><p>Depende de cada caso. En la valoración revisamos tu boca, definimos el plan y te entregamos el presupuesto.</p></div></div></details>
@@ -495,7 +503,7 @@
       <h2 class="h2 rv" id="ubi-h" style="--d:80ms">Te esperamos en <em class="brilla">El Poblado</em></h2>
       <span class="estado rv" data-estado><i aria-hidden="true"></i><span data-estado-txt>Lunes a sábado desde las 8:30 a. m.</span></span>
       <dl class="datos rv">
-        <div><dt>Dirección</dt><dd>Torre Médica Comedal<br>Cl. 20 #43F-113, consultorio 1306 · piso 13<br>El Poblado, Medellín, Antioquia</dd></div>
+        <div><dt>Dirección</dt><dd>Torre Médica Comedal<br>Cl. 20 #43F-113, consultorio 1306 · piso 13<br>El Poblado, Medellín, Antioquia<br><button class="copiar" type="button" id="copiarDir" data-texto="Torre Médica Comedal, Cl. 20 #43F-113, consultorio 1306 (piso 13), El Poblado, Medellín"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copiar dirección</span></button></dd></div>
         <div><dt>Horario</dt><dd>
           <table class="horario" id="horario">
             <caption class="sr">Horario de atención</caption>
@@ -531,7 +539,7 @@
     <h2 class="h2 rv" id="con-h" style="--d:80ms">Agenda tu <em class="brilla">valoración</em></h2>
     <p class="lead rv" style="--d:140ms">Completa estos datos y armamos tu mensaje de WhatsApp. Solo tienes que enviarlo.</p>
     <div class="contacto__grid">
-      <form class="form rv" id="form" novalidate>
+      <form class="form rv spot" id="form" novalidate>
         <div class="campo">
           <label for="f-nombre">Nombre</label>
           <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required aria-describedby="e-nombre">
@@ -584,9 +592,9 @@
           <p class="chat__nota">Así se verá tu mensaje. Puedes enviar fotos de tu sonrisa directamente en el chat.</p>
         </div>
         <div class="canales">
-          <a class="canal" href="https://wa.link/3v43na" data-wa="canal"><span>WhatsApp<small>Agenda y resuelve dudas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
-          <a class="canal" href="https://www.instagram.com/odnathalyangel/" target="_blank" rel="noopener"><span>Instagram<small>@odnathalyangel</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
-          <a class="canal" href="#ubicacion"><span>Horario<small>Lun–vie desde 8:30 a. m. · sáb hasta la 1:00 p. m.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
+          <a class="canal spot" href="https://wa.link/3v43na" data-wa="canal"><span>WhatsApp<small>Agenda y resuelve dudas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
+          <a class="canal spot" href="https://www.instagram.com/odnathalyangel/" target="_blank" rel="noopener"><span>Instagram<small>@odnathalyangel</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
+          <a class="canal spot" href="#ubicacion"><span>Horario<small>Lun–vie desde 8:30 a. m. · sáb hasta la 1:00 p. m.</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#der"/></svg></a>
         </div>
       </aside>
     </div>

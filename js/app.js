@@ -72,7 +72,8 @@
   /* ---------- intro · piso 13 ---------- */
   var intro = $('#intro'), visto = false;
   try { visto = sessionStorage.getItem('na-intro') === '1'; } catch (e) {}
-  function listo() { b.classList.add('listo'); var h = $('#luzHero'); if (h) h.classList.add('on'); }
+  function listo() { b.classList.add('listo'); var h = $('#luzHero'); if (h) h.classList.add('on');
+    setTimeout(function () { var t = $('.hero h1'); if (t) t.classList.add('libre'); }, reduce ? 0 : 1150); }
   function entrar() {
     if (!intro || intro.classList.contains('fuera')) return;
     intro.classList.add('fuera'); b.classList.remove('bloq');
@@ -101,15 +102,34 @@
     else if (dy < -4 || y < 400) nav.classList.remove('oculta');
     ultimaY = y;
     if (waF) waF.classList.toggle('ver', y > hero.offsetHeight * .75);
+    var maxY = html.scrollHeight - innerHeight; nav.style.setProperty('--prog', maxY > 0 ? (y / maxY).toFixed(4) : 0);
     proceso(); salasParallax();
     ticking = false;
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-  var links = $$('.nav__menu a');
+  var links = $$('.nav__menu a, .subnav a'), ind = $('.nav__ind'), menuNav = $('.nav__principal'), actual = null;
+  function moverInd() {
+    if (!ind) return;
+    var a = actual && $('.nav__menu a[href="#' + actual + '"]');
+    if (!a || !a.offsetParent) { ind.style.setProperty('--io', 0); return; }
+    var r = a.getBoundingClientRect(), base = menuNav.getBoundingClientRect();
+    ind.style.setProperty('--ix', (r.left - base.left + 12) + 'px');
+    ind.style.setProperty('--iw', ((r.width - 24) / 100).toFixed(3));
+    ind.style.setProperty('--io', 1);
+  }
+  function activar(id) {
+    actual = id;
+    links.forEach(function (a) { var on = a.getAttribute('href') === '#' + id; a.classList.toggle('act', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    moverInd();
+    var chip = $('.subnav a.act'); if (chip && chip.scrollIntoView && chip.parentNode.scrollWidth > chip.parentNode.clientWidth) chip.parentNode.scrollTo({ left: chip.offsetLeft - 8, behavior: 'smooth' });
+  }
   var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id); }); });
+    es.forEach(function (e) { if (e.isIntersecting) activar(e.target.id === 'inicio' ? null : e.target.id); });
   }, { rootMargin: '-45% 0px -50% 0px' });
+  addEventListener('resize', moverInd);
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(moverInd);
+  spy.observe(hero);
   ['dra-nathaly', 'servicios', 'resultados', 'testimonios', 'ubicacion', 'contacto'].forEach(function (id) { var s = d.getElementById(id); if (s) spy.observe(s); });
 
   /* menú móvil a pantalla completa con foco atrapado */
@@ -135,6 +155,12 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
   }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
   $$('.rv, #luzCierre').forEach(function (el) { io.observe(el); });
+  $$('.brilla').forEach(function (el) {
+    if (reduce) { el.classList.add('hecho'); return; }
+    el.addEventListener('animationend', function () { el.classList.add('hecho'); });
+  });
+  // red de seguridad: si la palabra ya se reveló y por cualquier razón no terminó, queda sólida
+  setInterval(function () { $$('.rv.on .brilla:not(.hecho), .rv.on.brilla:not(.hecho)').forEach(function (el) { if (!el._t) el._t = Date.now(); else if (Date.now() - el._t > 2600) el.classList.add('hecho'); }); }, 700);
 
   /* ---------- luz que sigue al cursor, relieve y paralaje mínimo ---------- */
   function seguir(el, cb) {
@@ -160,6 +186,19 @@
     var ret = $('.retrato');
     if (ret) seguir(ret, function (e, r) { var f = $('.flota', ret); if (!e) { f.style.setProperty('--px', '0px'); f.style.setProperty('--py', '0px'); return; }
       f.style.setProperty('--px', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(1) + 'px'); f.style.setProperty('--py', (((e.clientY - r.top) / r.height - .5) * 10).toFixed(1) + 'px'); });
+  }
+
+  /* ---------- destello de luz al presionar ---------- */
+  if (!reduce) d.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest('.btn, .flecha, .chips span, .casos button, .subnav a'); if (!el) return;
+    var r = el.getBoundingClientRect(), c = d.createElement('span'); c.className = 'chispa';
+    c.style.left = (e.clientX - r.left) + 'px'; c.style.top = (e.clientY - r.top) + 'px';
+    el.appendChild(c); setTimeout(function () { c.remove(); }, 700);
+  });
+  /* ---------- luz cálida que sigue al puntero en tarjetas ---------- */
+  if (fino && !reduce) {
+    $$('.spot').forEach(function (el) { seguir(el, function (e, r) { if (!e) return; el.style.setProperty('--lx', (e.clientX - r.left) + 'px'); el.style.setProperty('--ly', (e.clientY - r.top) + 'px'); }); });
+    $$('.oscura').forEach(function (el) { seguir(el, function (e, r) { if (!e) return; el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
   }
 
   /* ---------- selector "¿Qué te gustaría resolver?" ---------- */
@@ -193,6 +232,7 @@
   }
   tabsObj.forEach(function (t, i) {
     t.addEventListener('click', function () { if (t.getAttribute('aria-selected') !== 'true') verObjetivo(i); });
+    t.addEventListener('pointerenter', function () { var o = objs[i]; if (o && !o._pre) { o._pre = new Image(); o._pre.src = o.foto + '.jpg'; } }, { once: true });
     t.addEventListener('keydown', function (e) {
       var j = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabsObj.length - 1 : null;
       if (j === null) return; e.preventDefault(); verObjetivo((j + tabsObj.length) % tabsObj.length, true);
@@ -205,7 +245,7 @@
     var input = $('input', cmp), drag = false, rect, usado = false;
     function set(v) { v = Math.max(0, Math.min(100, +v)); cmp.style.setProperty('--pos', v + '%'); input.value = Math.round(v); input.setAttribute('aria-valuetext', 'Mostrando ' + Math.round(100 - v) + ' % del después'); }
     function mover(e) { set((e.clientX - rect.left) / rect.width * 100); }
-    function marca() { if (!usado) { usado = true; track('uso_comparador', { id: cmp.id || 'estrella' }); } }
+    function marca() { cmp.classList.add('tocado'); if (!usado) { usado = true; track('uso_comparador', { id: cmp.id || 'estrella' }); } }
     input.addEventListener('input', function () { cmp._toque = true; marca(); set(input.value); });
     input.addEventListener('keydown', function (e) {
       var v = +input.value, step = e.shiftKey ? 10 : 2;
@@ -347,6 +387,13 @@
     $$('[data-estado-txt]').forEach(function (el) { el.innerHTML = msg; });
     $$('#horario tr').forEach(function (tr) { if (+tr.dataset.d === dia) { tr.classList.add('hoy'); tr.setAttribute('aria-current', 'date'); } });
   } catch (e) {}
+
+  /* ---------- copiar dirección ---------- */
+  var cop = $('#copiarDir');
+  if (cop) cop.addEventListener('click', function () {
+    var txt = cop.dataset.texto, lbl = $('span', cop), ok = function () { cop.classList.add('hecho'); lbl.textContent = 'Dirección copiada'; setTimeout(function () { cop.classList.remove('hecho'); lbl.textContent = 'Copiar dirección'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { toast(txt); }); else toast(txt);
+  });
 
   /* ---------- mapa: carga perezosa ---------- */
   var ifr = $('.mapa iframe');

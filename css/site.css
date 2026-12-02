@@ -74,6 +74,7 @@ section { position: relative; scroll-margin-top: 96px; }
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .oscura .brilla { background-image: linear-gradient(100deg, var(--marfil) 0 44%, #fff1d6 50%, var(--marfil) 56% 100%); }
 .js .rv.on .brilla, .js .rv.on.brilla { animation: barrido 1.6s var(--ease) .35s both; }
+.brilla.hecho, .js .rv.on .brilla.hecho { animation: none; background: none; color: inherit; -webkit-background-clip: border-box; background-clip: border-box; }
 @keyframes barrido { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 
 /* ---------- Pendientes visibles ---------- */
@@ -161,14 +162,21 @@ section { position: relative; scroll-margin-top: 96px; }
 .nav__logo .sep { width: 1px; height: 28px; background: rgba(30,30,30,.16); }
 .nav__logo .marca small { transition: opacity 200ms ease, transform 200ms ease; }
 .nav.compacta .nav__logo .marca small { opacity: 0; transform: translateY(-4px); }
+.nav__principal { position: relative; }
 .nav__menu { display: flex; gap: 4px; list-style: none; }
 .nav__menu a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 500; color: var(--carbon); opacity: .72; transition: opacity 150ms ease; }
-.nav__menu a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 10px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 400ms var(--ease); }
-.nav__menu a::before { content: ""; position: absolute; right: 4px; top: 13px; width: 5px; height: 5px; border-radius: 50%; background: #efc995; box-shadow: 0 0 8px 2px rgba(255,214,160,.9); opacity: 0; transform: scale(.4); transition: opacity 250ms ease, transform 300ms var(--ease-out); }
+.nav__menu a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 11px; height: 1px; background: currentColor; opacity: .35; transform: scaleX(0); transform-origin: left; transition: transform 350ms var(--ease); }
 .nav__menu a.act { opacity: 1; }
-.nav__menu a.act::after { transform: scaleX(1); }
-.nav__menu a.act::before { opacity: 1; transform: none; }
-@media (hover: hover) and (pointer: fine) { .nav__menu a:hover { opacity: 1; } .nav__menu a:hover::after { transform: scaleX(1); } }
+@media (hover: hover) and (pointer: fine) { .nav__menu a:hover { opacity: 1; } .nav__menu a:not(.act):hover::after { transform: scaleX(1); } }
+/* indicador de luz que se desliza hasta la sección activa */
+.nav__ind { position: absolute; left: 0; bottom: 9px; width: 100px; height: 2px; border-radius: 2px; background: var(--led); box-shadow: 0 0 8px 2px var(--glow-1), 0 0 18px 4px var(--glow-2);
+  transform-origin: left; transform: translateX(var(--ix, 0px)) scaleX(var(--iw, 0)); opacity: var(--io, 0); transition: transform 450ms var(--ease-out), opacity 250ms ease; pointer-events: none; }
+/* progreso de lectura: una línea de luz en la base de la píldora */
+.nav__progreso { position: absolute; left: 28px; right: 28px; bottom: -1px; height: 1.5px; border-radius: 2px; background: var(--led); box-shadow: 0 0 6px 1px var(--glow-1);
+  transform-origin: left; transform: scaleX(var(--prog, 0)); opacity: .9; pointer-events: none; }
+.nav__barra { position: relative; }
+/* accesos rápidos en el teléfono, bajo la píldora */
+.subnav { display: none; }
 .nav__acc { display: flex; align-items: center; gap: 8px; }
 .nav__toggle { display: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: transparent; position: relative; cursor: pointer; z-index: 3; }
 .nav__toggle span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--carbon); transition: transform 300ms var(--ease-out), top 300ms var(--ease-out); }
@@ -198,7 +206,8 @@ section { position: relative; scroll-margin-top: 96px; }
 .hero .luz { z-index: 0; }
 .hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
 .hero h1 { font-size: clamp(2.5rem, 5vw, 4.6rem); font-weight: 300; letter-spacing: -.03em; line-height: 1.04; margin: 22px 0 24px; }
-.hero h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .l { display: block; overflow: hidden; padding: .1em 0 .18em; margin: -.1em 0 -.18em; }
+.hero h1.libre .l { overflow: visible; }
 .hero h1 .l > span { display: inline-block; }
 .js .hero h1 .l > span { transform: translateY(105%); transition: transform 800ms var(--ease-out); }
 .listo .hero h1 .l > span { transform: none; }
@@ -610,11 +619,14 @@ footer.pie { background: var(--carbon); color: #a9a39a; padding: 88px 0 calc(32p
 /* =========================================================================
    RESPONSIVE
    ========================================================================= */
+@media (max-width: 1240px) {
+  .nav__menu li[data-p="3"] { display: none; }
+}
 @media (max-width: 1180px) {
   .nav__menu a { padding: 0 9px; font-size: 13.5px; }
 }
 @media (max-width: 1080px) {
-  .nav__menu, .nav__acc .btn { display: none; }
+  .nav__menu li[data-p="2"] { display: none; }
   .nav__toggle { display: block; }
   .confianza ul { grid-template-columns: repeat(3, 1fr); }
   .confianza li:nth-child(4) { border-left: 0; }
@@ -632,6 +644,7 @@ footer.pie { background: var(--carbon); color: #a9a39a; padding: 88px 0 calc(32p
   .cabeza { flex-direction: column; align-items: start; gap: 18px; }
 }
 @media (max-width: 860px) {
+  .nav__acc .btn { display: none; }
   .hero__grid { grid-template-columns: 1fr; gap: 56px; }
   .arcos { justify-self: center; width: min(400px, 92%); }
   .flota--estado { left: -6%; }
@@ -642,9 +655,19 @@ footer.pie { background: var(--carbon); color: #a9a39a; padding: 88px 0 calc(32p
   :root { --wrap: calc(100% - 32px); --nav-h: 58px; }
   body { font-size: 16px; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .nav { top: 10px; width: calc(100% - 20px); }
+  .nav__principal { display: none; }
+  .subnav { display: flex; gap: 2px; margin-top: 8px; padding: 4px; overflow-x: auto; scrollbar-width: none; border-radius: 999px;
+    background: var(--vidrio); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 10px 30px -20px rgba(40,35,30,.4); }
+  .subnav::-webkit-scrollbar { display: none; }
+  .subnav a { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 8px; border-radius: 999px; font: 600 12px/1 var(--f-text); color: var(--carbon); opacity: .75;
+    transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease, box-shadow 250ms ease, transform 160ms var(--ease-out); }
+  .subnav a::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .3; transition: background-color 200ms, box-shadow 200ms, opacity 200ms; }
+  .subnav a.act { background: var(--carbon); color: var(--marfil); opacity: 1; box-shadow: 0 0 0 3px rgba(255,245,228,.7); }
+  .subnav a.act::before { background: #f0c98f; box-shadow: 0 0 8px 2px rgba(255,214,160,.9); opacity: 1; }
+  .subnav a:active { transform: scale(.96); }
   .nav__barra { padding: 0 6px 0 16px; }
   .nav__logo .mono { width: 28px; } .nav__logo .marca b { font-size: 1.08rem; } .nav__logo .marca small { display: none; }
-  .hero { padding: 116px 0 56px; }
+  .hero { padding: 184px 0 56px; }
   .hero .luz { display: none; }
   .hero__acc { flex-direction: column; } .hero__acc .btn { width: 100%; }
   .confianza ul { grid-template-columns: 1fr 1fr; }
@@ -692,4 +715,67 @@ footer.pie { background: var(--carbon); color: #a9a39a; padding: 88px 0 calc(32p
   .brilla { color: inherit; background: none; -webkit-background-clip: border-box; background-clip: border-box; }
   .hero::before, .muro::after { display: none; }
   .burbuja .cursor { animation: none; }
+}
+
+
+/* =========================================================================
+   MICROINTERACCIONES v5.1
+   ========================================================================= */
+/* destello de luz al presionar un botón: nace donde tocas */
+.btn, .flecha, .chips span, .casos button, .subnav a { position: relative; overflow: hidden; isolation: isolate; }
+.chispa { position: absolute; z-index: -1; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,245,228,.9) 0%, rgba(255,214,160,.45) 40%, rgba(255,214,160,0) 70%);
+  animation: chispa 650ms var(--ease-out) forwards; }
+@keyframes chispa { from { transform: scale(.6); opacity: 1; } to { transform: scale(18); opacity: 0; } }
+
+/* luz cálida que sigue al puntero dentro de tarjetas y paneles */
+.spot { position: relative; }
+.spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0;
+  background: radial-gradient(280px circle at var(--lx, 50%) var(--ly, 50%), rgba(255,240,214,.55), rgba(255,240,214,0) 65%);
+  transition: opacity 300ms ease; mix-blend-mode: soft-light; }
+.oscura .spot::after, .spot--oscura::after { background: radial-gradient(320px circle at var(--lx, 50%) var(--ly, 50%), rgba(255,226,180,.14), rgba(255,226,180,0) 65%); mix-blend-mode: normal; }
+@media (hover: hover) and (pointer: fine) { .spot:hover::after { opacity: 1; } }
+.acordeon, .canal, .form, .estrella { overflow: hidden; }
+
+/* luz ambiental que sigue al cursor en las secciones oscuras */
+.oscura { isolation: isolate; }
+.oscura::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(560px circle at var(--mx, 30%) var(--my, 20%), rgba(255,226,180,.08), transparent 70%); }
+
+/* el tirador del comparador respira hasta que lo usas */
+.cmp:not(.tocado) .cmp__tirador { animation: respira 2.6s ease-in-out infinite; }
+@keyframes respira { 0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 0 rgba(255,245,228,.0); } 50% { box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 8px rgba(255,245,228,.18), 0 0 26px rgba(255,214,160,.5); } }
+
+/* la franja de confianza: cada sello se enciende al pasar */
+.confianza .ico { transition: box-shadow 300ms ease, transform 250ms var(--ease-out), background-color 300ms ease; }
+@media (hover: hover) and (pointer: fine) { .confianza li:hover .ico { transform: translateY(-2px); background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(255,245,228,1), 0 0 0 4px rgba(255,245,228,.7), 0 0 22px rgba(255,214,160,.55); } }
+
+/* los puntos de los eyebrows se encienden al revelarse */
+.js .eyebrow.rv::before, .js .rv .eyebrow::before { background: #cfc7ba; box-shadow: none; transition: background-color 600ms ease .3s, box-shadow 600ms ease .3s; }
+.js .eyebrow.rv.on::before, .js .rv.on .eyebrow::before { background: #efc995; box-shadow: 0 0 8px 2px rgba(255,214,160,.85); }
+
+/* pasos del proceso: el nodo se eleva al pasar el puntero */
+.paso__nodo { transition: box-shadow 500ms var(--ease), background-color 500ms ease, transform 250ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .paso:hover .paso__nodo { transform: translateY(-3px); } }
+
+/* horario: la fila bajo el puntero se ilumina */
+.horario tr { transition: background-color 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .horario tr:hover td { color: var(--marfil); } }
+
+/* copiar dirección con confirmación */
+.copiar { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 10px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.08); color: #e8e3db; font: 600 13px var(--f-text); transition: background-color 200ms ease, box-shadow 250ms ease, transform 160ms var(--ease-out); }
+.copiar svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.copiar .ok { display: none; } .copiar.hecho .ok { display: block; } .copiar.hecho .cp { display: none; }
+.copiar.hecho { box-shadow: var(--brillo-suave); color: var(--marfil); }
+.copiar:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .copiar:hover { background: rgba(255,255,255,.14); } }
+
+/* enlaces del pie: subrayado que se dibuja */
+.pie ul a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat; transition: background-size 400ms var(--ease), color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .pie ul a:hover { background-size: 100% 1px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chispa, .cmp:not(.tocado) .cmp__tirador { animation: none !important; display: none; }
+  .cmp:not(.tocado) .cmp__tirador { display: grid; }
 }
